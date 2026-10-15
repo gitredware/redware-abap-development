@@ -123,7 +123,7 @@ Objective correctness (security, data integrity, functional behaviour, release c
 
 ### RW-NAM-006 — CDS view entity naming (fallback)
 - **Level:** Recommended
-- **Rule:** When the customer environment has no CDS naming pattern, use SAP VDM prefixes: `ZI_` (interface/basic), `ZC_` (consumption/projection), `ZR_` (RAP root/business object).
+- **Rule:** When the customer environment has no CDS naming pattern, use SAP VDM prefixes: `ZI_` (interface/basic), `ZC_` (consumption/projection), `ZR_` (RAP root/business object), with the entity name in UpperCamelCase as SAP does (`ZI_SalesOrderItem`, `ZC_CommissionHeader`).
 - **Origin:** Interview, 2026-10-15. Existing `Z<proj>DDL_*` names (e.g. `ZCOMDDL_*`) are an environment pattern, not a Redware standard.
 - **Status:** Confirmed.
 
