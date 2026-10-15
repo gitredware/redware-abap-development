@@ -15,7 +15,8 @@ Do these steps once per task, in order. Ask the user only for what you cannot fi
 1. **Customer workbook.** Ask whether the customer has its own development workbook, unless already known.
    - Known customers with a workbook: **Cimed**, **O Boticário**, **John Deere**.
    - Listed customers: do not write code until you have the customer skill or the workbook PDF (for **Cimed** this is explicit).
-   - Other customers: ask; if the user says there is none or does not know, continue with this skill and state that assumption.
+   - Other customers: ask once per conversation/customer; if the user says there is none or does not know, continue with this skill and state that assumption.
+   - Generic questions with no customer context (a syntax doubt, a snippet) do not need the workbook question.
    - When a workbook is provided, it overrides this skill; use this skill only for what the workbook does not cover.
 2. **System release.** Identify the SAP_BASIS / S/4HANA release (e.g. `SELECT component, release FROM cvers`), or ask. Do not use syntax or features the release does not support.
 3. **Package type.** Determine whether the target package belongs to a Redware/Next4S **product** or to a **customer project** (see [naming](references/naming.md), RW-NAM-002).
@@ -75,6 +76,7 @@ Templates to start from (replace every `$PLACEHOLDER$`):
 
 - Existing code is not automatically a standard. Products and older projects contain legacy patterns (old SQL syntax, `CHECK`, Hungarian notation, `WAIT UP TO`, hard-coded values).
 - When **changing** an existing object, keep its local style where it would otherwise be mixed (e.g. existing `lv_` variables), but write new methods and objects with these rules. Do not reformat unrelated code.
+- Keep public/protected method signatures of existing objects unless the user agrees to change them and the callers are adjusted (check with where-used).
 - When **reviewing**, report deviations with the rule ID and a concrete fix; separate correctness problems from style.
 - Product objects (CheckSpot, Material Solution, Simple WMS) built for older releases keep their classic CDS views and include naming when maintained.
 

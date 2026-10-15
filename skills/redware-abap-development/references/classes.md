@@ -56,6 +56,8 @@ Company code, plant, purchasing organisation/group, sales area, material, tax co
 - a Z customizing table with SM30 maintenance (default); or
 - `TVARVC` (STVARV) for simple parameters (a company code list, an account range).
 
+Choose a Z table when values depend on a key (company code, plant, scenario…) or are maintained by key users; STVARV for one global value or list. When refactoring legacy code with literals, move them the same way and tell the user which entries must be maintained.
+
 Literals/constants are acceptable for stable technical values defined by the process (e.g. `'E'` message type, a BAPI field flag).
 
 ## Messages
@@ -100,7 +102,7 @@ Message texts live in the message class (Portuguese), never as literals in `RAIS
 
 ### RW-ERR-002 — Exception classes follow SAP guidance (Recommended)
 
-Name per environment (RW-NAM-001). Inherit from `CX_STATIC_CHECK` (or `CX_DYNAMIC_CHECK` / `CX_NO_CHECK` when justified), implement `IF_T100_DYN_MSG` (or `IF_T100_MESSAGE`) with texts from a message class, and pass `previous` when wrapping another exception. Never leave an empty `CATCH`.
+Name per environment (RW-NAM-001); exception class names must start with `ZCX_` (customer namespace rule of the class builder), e.g. `ZCX_SD_ORDER_VALIDATION`. Inherit from `CX_STATIC_CHECK` (or `CX_DYNAMIC_CHECK` / `CX_NO_CHECK` when justified), implement `IF_T100_DYN_MSG` (or `IF_T100_MESSAGE`) with texts from a message class, and pass `previous` when wrapping another exception. Never leave an empty `CATCH`.
 
 ## Testing
 

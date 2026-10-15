@@ -86,4 +86,4 @@ Where no Redware rule applies, follow the SAP Clean ABAP style guide, respecting
 
 ### Obsolete statements
 
-Do not write in new code: `CALL METHOD` (static form), `MOVE`, `COMPUTE`, `ADD/SUBTRACT/MULTIPLY/DIVIDE`, `DATA x(1)` length syntax, header lines, `OCCURS`, `RANGES`, `LIKE` for new types. Exception: `FORM` routines in simple ALV reports and module pools (see [reports-alv.md](reports-alv.md), [dynpro-rf.md](dynpro-rf.md)).
+Do not write in new code: `CALL METHOD` (static form), `MOVE`, `COMPUTE`, `ADD/SUBTRACT/MULTIPLY/DIVIDE`, `DATA x(1)` length syntax, header lines, `OCCURS`, `RANGES`, `LIKE` for new types. Exceptions: `FORM` routines and `TABLES` (for `SELECT-OPTIONS … FOR`) in simple ALV reports and module pools (see [reports-alv.md](reports-alv.md), [dynpro-rf.md](dynpro-rf.md)).
