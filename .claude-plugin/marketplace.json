@@ -1,0 +1,14 @@
+{
+  "name": "redware",
+  "description": "Private Redware plugins for Claude Code",
+  "owner": {
+    "name": "Redware"
+  },
+  "plugins": [
+    {
+      "name": "redware-abap",
+      "source": "./plugins/redware-abap",
+      "description": "Redware ABAP development standards for SAP S/4HANA"
+    }
+  ]
+}
