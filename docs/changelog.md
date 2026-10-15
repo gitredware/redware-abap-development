@@ -8,3 +8,13 @@ Format: date — change — rule IDs — reason.
 - Decision register created from the team interview (Luiz) and analysis of: Redware S4H (CheckSpot, Material Solution, Simple Receipt), Summit DS4 (`Z_COMISSOES`), Bruning S4T (`ZMCP`), ALV demo report.
 - 44 rules confirmed: RW-NAM-001…008, RW-TYP-001, RW-SQL-001…005, RW-CDS-001…003, RW-RAP-001, RW-ODT-001/002, RW-SYN-001…003, RW-OO-001…003, RW-LUW-001/002, RW-CFG-001, RW-ALV-001/002, RW-DYN-001, RW-RF-001/002, RW-MSG-001, RW-ERR-001/002, RW-ENH-001, RW-TST-001, RW-GEN-001…003, RW-DOC-001, RW-TXT-001.
 - Skill v0.1: `SKILL.md`, 8 references, 3 templates (ALV report, action class, DPC_EXT).
+
+## 2026-10-15 — Skill v0.2 (after first validation run)
+
+Driven by the with-skill agent's feedback (tests/results-2026-10-15.md):
+- `SKILL.md` §1: workbook — listed customers block coding until the workbook/skill is provided; other customers continue with stated assumption (RW-GEN-003, clarification).
+- `SKILL.md` §1: what to do when the system cannot be inspected — show the TADIR query, ask, or mark names as assumed (RW-NAM-001, clarification).
+- `naming.md`: `c_` constants only for technical values (RW-NAM-004 ↔ RW-CFG-001); RW-NAM-007 applies to own methods, not framework signatures.
+- `database.md`: clause-order example with join, `GROUP BY`, `ORDER BY`, `INTO`, `UP TO`.
+- Templates: ALV hotspot without empty `CATCH`; DPC_EXT entity set wraps unexpected errors (RW-ODT-002 item 3).
+No rule changed in substance.

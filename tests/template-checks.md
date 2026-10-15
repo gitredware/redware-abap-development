@@ -14,3 +14,12 @@ Notes:
 - The `sap-mcp` create tool enforces the package naming convention (refused `ZLZCL_*` because 12/18 classes in `ZLZANELLA` use `ZCL_*`) — same behaviour the skill asks for in RW-NAM-001.
 - The two test classes remain in `ZLZANELLA` as inactive empty skeletons in request `S4HK901904`; delete them when no longer needed.
 - Screen 9001 / PF-STATUS of the ALV template were not checked (no dynpro tooling).
+
+## 2026-10-15 — v0.2 changes re-checked (S4H/100)
+
+| Change | Result |
+|---|---|
+| ALV hotspot: `VALUE #( … OPTIONAL )` + `CATCH cx_sy_authorization_error` with message `S#/077` (text verified in T100, PT: "Sem autorização para a transação &") | ✔ no messages |
+| DPC_EXT entity set: query call wrapped in `TRY … CATCH cx_root` → tech exception | ✔ no messages |
+| `database.md` join + `GROUP BY` / `ORDER BY` / `INTO` / `UP TO` example; inline `VALUE #( itab[ 1 ] OPTIONAL )` | ✔ no messages |
+| `MESSAGE s064(ab)` text verified in T100 (PT: "Não foram selecionados dados.") | ✔ |
