@@ -18,3 +18,11 @@ Driven by the with-skill agent's feedback (tests/results-2026-10-15.md):
 - `database.md`: clause-order example with join, `GROUP BY`, `ORDER BY`, `INTO`, `UP TO`.
 - Templates: ALV hotspot without empty `CATCH`; DPC_EXT entity set wraps unexpected errors (RW-ODT-002 item 3).
 No rule changed in substance.
+
+## 2026-10-15 — Skill v0.3 (after blind validation run)
+
+- `SKILL.md`: workbook question once per conversation/customer, not for generic snippets; keep existing method signatures unless the user agrees (where-used).
+- `classes.md`: criterion Z table vs STVARV (RW-CFG-001); exception classes start with `ZCX_` (RW-ERR-002).
+- `database.md`: FI index tables (`BSID`, `BSIK`, …) added to S/4 compatibility views (RW-SQL-005).
+- `abap-style.md`: `TABLES` allowed for selection screens in reports/module pools.
+- Validation: blind run with v0.2 met the Redware checks in 12/12 scenarios vs 0/12 baseline (`tests/results-2026-10-15.md`).

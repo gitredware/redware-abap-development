@@ -71,7 +71,7 @@ SELECT low FROM tvarvc WHERE name = 'X' AND type = 'S' AND sign = 'I' INTO TABLE
 
 ### RW-SQL-005 — Never `SELECT *` on S/4HANA compatibility views (Mandatory)
 
-Tables such as `MARD`, `MCHB`, `MSKA`, `MBEW`, `MKPF`, `MSEG` and the stock fields of `MARC` are served in S/4HANA through compatibility (proxy) views computed from `MATDOC`/`ACDOCA`. Use an explicit field list, or the standard CDS (e.g. `I_MaterialStock`). When unsure, check in SE11 whether the table has a proxy/replacement object.
+Tables such as `MARD`, `MCHB`, `MSKA`, `MBEW`, `MKPF`, `MSEG`, the stock fields of `MARC`, and the FI index tables `BSID`, `BSAD`, `BSIK`, `BSAK`, `BSIS`, `BSAS` are served in S/4HANA through compatibility (proxy) views computed from `MATDOC`/`ACDOCA`/`BSEG`. Use an explicit field list, or the standard CDS (e.g. `I_MaterialStock`). When unsure, check in SE11 whether the table has a proxy/replacement object.
 
 ### RW-SQL-004 — Prefer CDS over chains of SELECTs (Recommended)
 
