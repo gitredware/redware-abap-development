@@ -26,3 +26,7 @@ No rule changed in substance.
 - `database.md`: FI index tables (`BSID`, `BSIK`, …) added to S/4 compatibility views (RW-SQL-005).
 - `abap-style.md`: `TABLES` allowed for selection screens in reports/module pools.
 - Validation: blind run with v0.2 met the Redware checks in 12/12 scenarios vs 0/12 baseline (`tests/results-2026-10-15.md`).
+
+## 2026-10-15 — RW-NAM-006 clarified
+
+- CDS entity names in UpperCamelCase after the VDM prefix (`ZI_SalesOrderItem`). Team decision.

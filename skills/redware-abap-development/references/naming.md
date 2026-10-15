@@ -45,7 +45,7 @@ Without an environment pattern prefer the `TT` form.
 
 ### RW-NAM-006 — CDS names (Recommended)
 
-Without an environment pattern use SAP VDM prefixes: `ZI_` interface/basic view, `ZC_` consumption/projection, `ZR_` RAP root. Details in [cds.md](cds.md).
+Without an environment pattern use SAP VDM prefixes: `ZI_` interface/basic view, `ZC_` consumption/projection, `ZR_` RAP root — entity name in UpperCamelCase like SAP (`ZI_SalesOrderItem`, `ZC_CommissionHeader`). Details in [cds.md](cds.md).
 
 ### RW-ODT-001 — SEGW-generated classes (Mandatory)
 
