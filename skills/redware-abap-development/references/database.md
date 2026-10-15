@@ -30,6 +30,21 @@ SELECT kostl, bukrs, bkzkp FROM csks
                             INTO TABLE @DATA(valid_cost_centers).
 ```
 
+Clause order with grouping, ordering and limits (`INTO` after `ORDER BY`, `UP TO`/`OFFSET` after `INTO`):
+
+```abap
+SELECT item~vbeln, item~matnr, SUM( item~netwr ) AS net_value
+  FROM vbap AS item
+  INNER JOIN vbak AS header ON  header~vbeln = item~vbeln
+                            AND header~vkorg = @sales_organization
+                          WHERE header~erdat >= @first_day
+                            AND header~erdat <= @last_day
+                       GROUP BY item~vbeln, item~matnr
+                       ORDER BY item~vbeln
+                      INTO TABLE @DATA(order_values)
+                      UP TO 500 ROWS.
+```
+
 Wrong:
 
 ```abap

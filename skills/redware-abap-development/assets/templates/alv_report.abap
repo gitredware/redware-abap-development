@@ -56,12 +56,18 @@ CLASS events IMPLEMENTATION.
     CASE e_column_id-fieldname.
 
       WHEN 'MATERIAL'.
+        DATA(material) = VALUE #( output[ e_row_id-index ]-material OPTIONAL ).
+        IF material IS INITIAL.
+          RETURN.
+        ENDIF.
+
+        SET PARAMETER ID 'MAT' FIELD material.
+        SET PARAMETER ID 'MXX' FIELD 'K'.
+
         TRY.
-            DATA(material) = output[ e_row_id-index ]-material.
-            SET PARAMETER ID 'MAT' FIELD material.
-            SET PARAMETER ID 'MXX' FIELD 'K'.
             CALL TRANSACTION 'MM03' WITH AUTHORITY-CHECK AND SKIP FIRST SCREEN.
-          CATCH cx_sy_itab_line_not_found cx_sy_authorization_error.
+          CATCH cx_sy_authorization_error.
+            MESSAGE s077(s#) WITH 'MM03' DISPLAY LIKE 'E'. "Sem autorização para a transação &.
         ENDTRY.
 
     ENDCASE.

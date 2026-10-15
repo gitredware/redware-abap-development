@@ -14,11 +14,13 @@ Do these steps once per task, in order. Ask the user only for what you cannot fi
 
 1. **Customer workbook.** Ask whether the customer has its own development workbook, unless already known.
    - Known customers with a workbook: **Cimed**, **O Boticário**, **John Deere**.
-   - If there is a workbook, it overrides this skill. Ask for the customer skill or the workbook PDF and follow it. Use this skill only for what the workbook does not cover.
-   - For **Cimed**, do not write code before you have the Cimed skill or workbook.
+   - Listed customers: do not write code until you have the customer skill or the workbook PDF (for **Cimed** this is explicit).
+   - Other customers: ask; if the user says there is none or does not know, continue with this skill and state that assumption.
+   - When a workbook is provided, it overrides this skill; use this skill only for what the workbook does not cover.
 2. **System release.** Identify the SAP_BASIS / S/4HANA release (e.g. `SELECT component, release FROM cvers`), or ask. Do not use syntax or features the release does not support.
 3. **Package type.** Determine whether the target package belongs to a Redware/Next4S **product** or to a **customer project** (see [naming](references/naming.md), RW-NAM-002).
 4. **Environment naming.** Before creating any repository object, inspect existing objects of the same type in the target package, then in other customer `Z*` packages, and copy their naming pattern (RW-NAM-001). Use SAP naming only if nothing exists.
+   - Without system access: show the TADIR query, ask the user for the pattern, or continue with clearly marked assumed names (`assumed: ZMMCL_…`) that the user must confirm.
 
 ## 2. Rule priority
 

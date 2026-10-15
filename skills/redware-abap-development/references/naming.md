@@ -84,6 +84,7 @@ Legacy: inside an existing object or method that already uses prefixes, keep its
 ### RW-NAM-004 — Allowed prefixes (Recommended)
 
 Constants may use `c_`; local types may use `ty_` (structure/elementary) and `tt_` (table type).
+Constants are only for stable technical values; organisational values (document types, company codes, accounts…) never become constants — see RW-CFG-001 in [classes.md](classes.md).
 
 ```abap
 CONSTANTS c_posting_key_debit TYPE bschl VALUE '40'.
@@ -115,6 +116,7 @@ DATA mara_line  TYPE mara.
 ### RW-NAM-007 — Returning parameter `return` (Mandatory)
 
 Every functional method uses `RETURNING VALUE(return)`, including predicates (`is_*`, `has_*`). This deliberately differs from Clean ABAP's `result`.
+Applies to methods you declare. Signatures defined by SAP frameworks (DPC redefinitions, RAP handler `RESULT`, BAdI interfaces, event handlers) keep their given parameter names.
 
 ```abap
 METHODS has_errors RETURNING VALUE(return) TYPE abap_bool.

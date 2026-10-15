@@ -104,7 +104,14 @@ CLASS $prefix$_dpc_ext IMPLEMENTATION.
                                                                       type   = 'E' ) ) ) ).
     ENDIF.
 
-    et_entityset = NEW $query_class$( )->get( period = period ).
+    TRY.
+        et_entityset = NEW $query_class$( )->get( period = period ).
+      CATCH cx_root INTO DATA(unexpected_error).
+        RAISE EXCEPTION TYPE /iwbep/cx_mgw_tech_exception
+          EXPORTING
+            textid   = /iwbep/cx_mgw_tech_exception=>internal_error
+            previous = unexpected_error.
+    ENDTRY.
 
     IF io_tech_request_context->has_inlinecount( ) = abap_true.
       es_response_context-inlinecount = lines( et_entityset ).
