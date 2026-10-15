@@ -1,43 +1,206 @@
-# redware-abap-development
+# Redware ABAP Development
 
-Private Agent Skill with Redware's ABAP development standards for SAP S/4HANA, distributed as a plugin for Claude Code and Codex (and installable in other agents through `npx skills`).
+Skill privada com os padrões de desenvolvimento ABAP da Redware para SAP S/4HANA. Com ela instalada, o Claude e o Codex seguem as nossas regras ao criar, revisar e refatorar código ABAP. Entre elas:
 
-> Internal Redware content. Do not publish or copy outside the organisation.
+- nomenclatura do ambiente do cliente e prefixos de produto;
+- workbook do cliente (Cimed, O Boticário, John Deere);
+- formato do SELECT;
+- classes de ação, mensagens e LUW;
+- CDS, OData/SEGW, ALV e RF.
 
-## Install
+> Conteúdo interno da Redware. Não publique nem copie para fora da organização.
+
+O repositório é um **marketplace privado** chamado `redware`, com o plugin `redware-abap`. Esse plugin contém a skill `redware-abap-development`.
+
+| Onde você usa | Seção |
+|---|---|
+| Claude Desktop (app) | [1. Claude Desktop](#1-claude-desktop) |
+| Claude Code no terminal | [2. Claude Code (terminal)](#2-claude-code-terminal) |
+| ChatGPT / Codex Desktop (app) | [3. Codex Desktop](#3-codex-desktop-chatgpt) |
+| Codex no terminal | [4. Codex CLI (terminal)](#4-codex-cli-terminal) |
+
+---
+
+## 0. Pré-requisitos (uma vez por máquina)
+
+O repositório é privado, então cada pessoa usa **a própria conta do GitHub**. Não existe senha ou token compartilhado.
+
+1. Peça acesso de leitura ao repositório `gitredware/redware-abap-development`.
+2. Instale o Git e o GitHub CLI:
+   - **macOS:** `brew install git gh`
+   - **Windows:** [Git for Windows](https://git-scm.com/download/win), depois `winget install GitHub.cli`
+3. Faça login e deixe a credencial salva para o Git:
+   ```bash
+   gh auth login
+   gh auth setup-git
+   ```
+4. Teste o acesso. O comando abaixo precisa listar as branches **sem pedir senha**:
+   ```bash
+   git ls-remote https://github.com/gitredware/redware-abap-development.git
+   ```
+
+---
+
+## 1. Claude Desktop
+
+1. Abra **Configurações → Plugins** (1). Clique em **Adicionar** (2) e escolha **Adicionar marketplace**.
+
+   ![Plugins → Adicionar marketplace](docs/images/claude-desktop-01-plugins-adicionar-marketplace.png)
+
+2. Em **URL**, informe `gitredware/redware-abap-development` e clique em **Sincronizar**.
+
+   ![URL do marketplace](docs/images/claude-desktop-02-url-marketplace.png)
+
+3. Na aba **Descobrir**, clique em **Adicionar** no plugin **Redware ABAP Development**.
+
+   ![Descobrir → Adicionar](docs/images/claude-desktop-03-descobrir-adicionar.png)
+
+4. Confira em **Configurações → Skills**. A skill `redware-abap-development` aparece em *Dos marketplaces que você adicionou*.
+
+   ![Skill instalada](docs/images/claude-desktop-04-skill-instalada.png)
+
+5. Teste numa conversa: digite `/redware-abap:redware-abap-development` e pergunte se a skill está funcionando.
+
+   ![Teste no Claude Desktop](docs/images/claude-desktop-05-teste.png)
+
+---
+
+## 2. Claude Code (terminal)
+
+Os comandos são os mesmos no macOS e no Windows:
 
 ```bash
-# Claude Code
 claude plugin marketplace add gitredware/redware-abap-development
 claude plugin install redware-abap@redware
+```
 
-# Codex
+Para conferir:
+
+```bash
+claude plugin details redware-abap      # deve mostrar: Skills (1) redware-abap-development
+```
+
+Também dá para fazer de dentro de uma sessão do Claude Code:
+
+```text
+/plugin marketplace add gitredware/redware-abap-development
+/plugin install redware-abap@redware
+```
+
+> Se a máquina **não tem chave SSH do GitHub**, defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` antes de instalar.
+> - macOS: inclua `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` no `~/.zshrc`.
+> - Windows: rode `setx CLAUDE_CODE_PLUGIN_PREFER_HTTPS 1` e abra um terminal novo.
+
+---
+
+## 3. Codex Desktop (ChatGPT)
+
+1. Abra **Settings → Plugins** (1). Clique em **Add** (2) e escolha **Add a marketplace** (3).
+
+   ![Settings → Plugins → Add a marketplace](docs/images/codex-desktop-01-add-marketplace.png)
+
+2. Preencha os campos e clique em **Add marketplace**:
+   - **Source:** `gitredware/redware-abap-development`
+   - **Git ref:** `main`
+   - **Sparse paths:** deixe **vazio**. O texto cinza que aparece no campo é só um exemplo.
+
+   ![Add plugin marketplace](docs/images/codex-desktop-02-source.png)
+
+3. Vá em **Customize → Plugins** (1) e abra a aba **Personal** (2). No grupo **redware**, clique em **+** ao lado de `redware-abap` (3).
+
+   ![Personal → redware → instalar](docs/images/codex-desktop-03-personal-instalar.png)
+
+4. O plugin **Redware Abap** passa a aparecer em *Installed*, com a skill **Redware Abap Development** ativada. Clique em **Try now**.
+
+   ![Plugin instalado](docs/images/codex-desktop-04-plugin-instalado.png)
+
+5. Teste numa conversa: mencione o plugin **redware-abap** e pergunte se ele está vendo a skill.
+
+   ![Teste no Codex Desktop](docs/images/codex-desktop-05-teste.png)
+
+---
+
+## 4. Codex CLI (terminal)
+
+Os comandos são os mesmos no macOS e no Windows:
+
+```bash
 codex plugin marketplace add gitredware/redware-abap-development
 codex plugin add redware-abap@redware
 ```
 
-Prerequisites (GitHub access, `gh auth login` + `gh auth setup-git`), Windows notes, updates and alternatives: [docs/installation.md](docs/installation.md).
+Para conferir:
 
-## Layout
+```bash
+codex plugin list                        # redware-abap@redware deve aparecer como instalado
+```
 
-| Path | Purpose | Loaded by the agent |
-|---|---|---|
-| `.claude-plugin/marketplace.json` | Claude Code marketplace `redware` | — |
-| `.agents/plugins/marketplace.json` | Codex marketplace `redware` | — |
-| `plugins/redware-abap/` | The plugin (manifests for Claude Code and Codex) | — |
-| `plugins/redware-abap/skills/redware-abap-development/SKILL.md` | Entry point: start-of-task workflow, priorities, core rules, reference map | Yes |
-| `…/references/` | Detailed rules per topic (naming, style, classes, database, CDS, OData, ALV, dynpro/RF) | On demand |
-| `…/assets/templates/` | Starting templates (ALV report, action class, DPC_EXT), syntax-checked | On demand |
-| `docs/decisions.md` | Decision register — source of truth for every rule (`RW-*` IDs) | No |
-| `docs/analysis.md` | Evidence from analysed SAP code | No |
-| `docs/changelog.md` | History of rule and skill changes | No |
-| `tests/` | Validation scenarios, runs and results | No |
+---
 
-## Evolving the rules
+## Como usar
 
-1. Analyse new code or discuss a practice; record evidence in `docs/analysis.md`.
-2. Agree the rule with the team; add or change it in `docs/decisions.md` (ID, level, rule, examples, origin, status).
-3. Update the matching file in `references/` (and `SKILL.md` if it is a core rule).
-4. Add an entry to `docs/changelog.md`, re-run the validation scenarios (`tests/`), bump the plugin version ([release steps](docs/installation.md#6-releasing-a-new-version-maintainers)).
+A skill é carregada automaticamente quando você pede algo de ABAP, como "crie uma classe…", "revise esse método…" ou "faça um ALV…". Também dá para chamá-la diretamente:
 
-Never change an approved rule silently: record what changed, why, the evidence and the impact.
+| Ferramenta | Como chamar |
+|---|---|
+| Claude Desktop / Claude Code | `/redware-abap:redware-abap-development` |
+| Codex Desktop / Codex CLI | mencione o plugin `redware-abap` (ou `$redware-abap-development`) |
+
+Antes de escrever código, a skill:
+- pergunta se o cliente tem workbook;
+- confirma a release do SAP;
+- verifica o padrão de nomes do pacote.
+
+Responda essas perguntas ou peça para ela consultar o sistema pelo MCP do SAP.
+
+---
+
+## Atualizar para uma nova versão
+
+| Ferramenta | Como atualizar |
+|---|---|
+| Claude Code | `claude plugin marketplace update redware` e depois `claude plugin update redware-abap@redware` |
+| Claude Code (dentro da sessão) | `/plugin` → **Marketplaces** → `redware` → atualizar. Ou ative **Enable auto-update** nessa mesma tela |
+| Claude Desktop | **Configurações → Plugins → Adicionar → Gerenciar marketplaces** → sincronizar o `redware` |
+| Codex CLI | `codex plugin marketplace upgrade` e depois `codex plugin add redware-abap@redware` |
+| Codex Desktop | Na tela **Plugins**, use o botão de atualizar (↻) e reinstale o plugin se a versão mudar |
+
+A versão atual aparece no detalhe do plugin (por exemplo, `0.3.0`). As mudanças de cada versão estão em [docs/changelog.md](docs/changelog.md).
+
+---
+
+## Problemas comuns
+
+| Sintoma | Causa provável e solução |
+|---|---|
+| Erro de autenticação ou "repository not found" ao adicionar o marketplace | Falta acesso ao repo ou a credencial salva. Peça acesso e rode `gh auth login` + `gh auth setup-git` (seção 0) |
+| Claude Code trava ou falha tentando usar SSH | Defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` (seção 2) |
+| Codex Desktop não mostra o plugin depois de adicionar o marketplace | Confira se **Sparse paths** ficou vazio e se **Git ref** é `main`. Depois veja a aba **Personal** |
+| Plugin `redware-abap@redware` não encontrado | O nome do marketplace é `redware`, não o nome do repositório |
+| A skill não é usada | Chame a skill diretamente (tabela em *Como usar*) e confira se o plugin está ativado |
+
+Outras opções de instalação (clone com link simbólico, `npx skills` para outros agentes) e detalhes técnicos estão em [docs/installation.md](docs/installation.md).
+
+---
+
+## Para quem mantém a skill
+
+| Caminho | Conteúdo |
+|---|---|
+| `plugins/redware-abap/skills/redware-abap-development/` | A skill: `SKILL.md`, `references/` (regras por tema) e `assets/templates/` (templates validados no SAP) |
+| `plugins/redware-abap/.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` | Manifestos do plugin (Claude Code e Codex) |
+| `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | Marketplaces `redware` (Claude Code e Codex) |
+| `docs/decisions.md` | Registro de decisões: a fonte de todas as regras (IDs `RW-*`) |
+| `docs/analysis.md` | Evidências tiradas do código SAP analisado |
+| `docs/changelog.md` | Histórico de mudanças |
+| `tests/` | Cenários de validação, execuções e resultados |
+
+**Para mudar uma regra:**
+1. Registre a evidência em `docs/analysis.md`.
+2. Combine a regra com a equipe e registre em `docs/decisions.md`.
+3. Atualize o arquivo correspondente em `references/`, e o `SKILL.md` se for uma regra central.
+4. Registre a mudança em `docs/changelog.md` e rode de novo os cenários de `tests/`.
+5. Aumente a `version` nos **dois** `plugin.json`, com o mesmo valor.
+6. Rode `claude plugin validate . --strict` e faça o push na `main`.
+
+Nunca altere uma regra aprovada sem registrar o que mudou, por quê, a evidência e o impacto.
