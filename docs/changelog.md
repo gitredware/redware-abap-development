@@ -36,5 +36,5 @@ No rule changed in substance.
 - Repository is now a private marketplace `redware` for Claude Code (`.claude-plugin/marketplace.json`) and Codex (`.agents/plugins/marketplace.json`), with plugin `redware-abap` v0.3.0 in `plugins/redware-abap/` (manifests for both tools).
 - Skill moved from `skills/` to `plugins/redware-abap/skills/` so installs carry only the skill.
 - Verified locally (isolated config dirs): `claude plugin validate . --strict` ✔, Claude Code 2.1.285 install ✔ (1 skill, no other components), Codex 0.162.1 marketplace add + plugin add ✔, `npx skills add <path> --list` finds the skill ✔.
-- Not yet verified: install from the GitHub remote (requires push).
+- Remote install verified after push to private `main` (isolated config, HTTPS + gh credentials): Claude Code ✔, Codex ✔.
 - `docs/installation.md`: prerequisites, macOS/Windows, updates, `npx skills`, git-clone fallback, release steps.
