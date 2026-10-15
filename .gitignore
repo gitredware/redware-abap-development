@@ -1,0 +1,10 @@
+# Local agent / MCP configuration (per developer)
+.mcp.json
+.codex/
+
+# Project bootstrap prompt and raw source material (may contain names / proprietary code)
+prompt_inicial.md
+samples/
+
+# OS
+.DS_Store
