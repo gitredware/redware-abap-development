@@ -349,7 +349,7 @@ Objective correctness (security, data integrity, functional behaviour, release c
 
 ### RW-ALV-001 — ALV reports follow the Redware ALV template
 - **Level:** Mandatory
-- **Reference:** skill template `skills/redware-abap-development/assets/templates/alv_report.abap`, derived from the team's demo report `ZRDWCPDDEMO0001` (original kept locally in `samples/`, not versioned). The original SELECTs predate RW-SQL-001/002; the template uses the modern layout.
+- **Reference:** skill template `plugins/redware-abap/skills/redware-abap-development/assets/templates/alv_report.abap`, derived from the team's demo report `ZRDWCPDDEMO0001` (original kept locally in `samples/`, not versioned). The original SELECTs predate RW-SQL-001/002; the template uses the modern layout.
 - **Rule:** An ALV report contains:
   - the standard header comment block (project, module, report, description, execution mode, author/date, modifications);
   - selection screen block `b1` for selection criteria and block `b2` for the layout variant (`p_layout` with F4 via `REUSE_ALV_VARIANT_F4`);
