@@ -52,7 +52,7 @@ Exception: new CDS objects in `ZNEXT4S*` packages follow RW-NAM-009.
 
 Every **new** CDS object (data definition and access control) created in a package starting with `ZNEXT4S` is named:
 
-`ZNX4S` + layer letter(s) + `_` + EntityName in UpperCamelCase (English, business name).
+`ZNX4S` + layer letter(s) + `_` + EntityName in UpperCamelCase (English, business name). Exception: access controls (`ZNX4SA_`) use UPPER_SNAKE_CASE.
 
 | Layer | Prefix | Purpose | May consume | Consumed by |
 |---|---|---|---|---|
@@ -61,12 +61,12 @@ Every **new** CDS object (data definition and access control) created in a packa
 | Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_` |
 | Consumption | `ZNX4SC_` | Final view, used in ABAP `SELECT`s and Fiori apps. Carries associations, authorization (`@AccessControl.authorizationCheck: #CHECK`) and UI annotations. **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/Fiori only |
 | Value help | `ZNX4SVH_` | Value helps (`@ObjectModel.dataCategory: #VALUE_HELP`, `@Consumption.valueHelpDefinition` targets). | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | annotations of other views, apps |
-| Access control | `ZNX4SA_` | DCL, only for consumption views: `ZNX4SC_<Entity>` → `ZNX4SA_<Entity>`. Other layers do not get a DCL. | — | — |
+| Access control | `ZNX4SA_` | DCL, only for consumption views. Same entity name as the protected `ZNX4SC_`, but in UPPER_SNAKE_CASE: one underscore between words. Other layers do not get a DCL. | — | — |
 
 Examples:
 
 - `ZNX4SB_StorageLocations`, `ZNX4SI_ConferenceItems`, `ZNX4SC_ConferenceOrder`, `ZNX4SVH_Plants`, `ZNX4SS_UserSettings`.
-- Access control of `ZNX4SC_ConferenceOrder` → `ZNX4SA_ConferenceOrder`.
+- Access control of `ZNX4SC_ConferenceOrder` → `ZNX4SA_CONFERENCE_ORDER` (not `ZNX4SA_ConferenceOrder`).
 
 Rules:
 

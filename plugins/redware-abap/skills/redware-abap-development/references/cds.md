@@ -13,7 +13,7 @@ Read when creating, changing or reviewing CDS views or RAP objects.
 
 ## Next4S layers (`ZNEXT4S*` packages, RW-NAM-009)
 
-Build the stack bottom-up: `ZNX4SB_` (one source, associations only, no join; `where` only for fixed technical filters) → `ZNX4SI_` (joins, aggregations, preparation) → `ZNX4SC_` (final: associations, authorization, annotations; consumed only by ABAP and Fiori, never by another CDS). `ZNX4SS_` holds product system data (users, hostnames, theme), `ZNX4SVH_` value helps, and `ZNX4SA_<Entity>` is the DCL of `ZNX4SC_<Entity>` (only consumption views get a DCL).
+Build the stack bottom-up: `ZNX4SB_` (one source, associations only, no join; `where` only for fixed technical filters) → `ZNX4SI_` (joins, aggregations, preparation) → `ZNX4SC_` (final: associations, authorization, annotations; consumed only by ABAP and Fiori, never by another CDS). `ZNX4SS_` holds product system data (users, hostnames, theme), `ZNX4SVH_` value helps, and `ZNX4SA_<ENTITY_NAME>` is the DCL of `ZNX4SC_<EntityName>`, in uppercase with underscores between words (`ZNX4SC_ConferenceOrder` → `ZNX4SA_CONFERENCE_ORDER`; only consumption views get a DCL).
 
 ## RW-CDS-001 — `define view entity` (Contextual: ABAP 7.55 / S/4HANA 2020 or newer)
 

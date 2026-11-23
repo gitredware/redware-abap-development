@@ -44,3 +44,7 @@ No rule changed in substance.
 - New rule RW-NAM-009: new CDS objects in `ZNEXT4S*` packages use `ZNX4SB_` (basic), `ZNX4SS_` (system), `ZNX4SI_` (intermediate), `ZNX4SC_` (consumption), `ZNX4SVH_` (value help), `ZNX4SA_` (access control, same entity name as the protected view). Team decision; Next4S product standard.
 - RW-NAM-002 table and RW-NAM-006 point to the new rule; `cds.md` describes the layer stack; `SKILL.md` core rules list it.
 - Plugin version 0.4.0.
+
+## 2026-11-23 — Skill v0.4.1: access control names in UPPER_SNAKE_CASE (RW-NAM-009)
+
+- Access controls of Next4S consumption views use the entity name in uppercase with underscores between words: `ZNX4SC_ConferenceOrder` → `ZNX4SA_CONFERENCE_ORDER` (was `ZNX4SA_ConferenceOrder`). Team decision.
