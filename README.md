@@ -3,6 +3,7 @@
 Skill privada com os padrões de desenvolvimento ABAP da Redware para SAP S/4HANA. Com ela instalada, o Claude e o Codex seguem as nossas regras ao criar, revisar e refatorar código ABAP. Entre elas:
 
 - nomenclatura do ambiente do cliente e prefixos de produto;
+- camadas de CDS da Next4S (`ZNX4SB_`, `ZNX4SI_`, `ZNX4SC_`…) nos pacotes `ZNEXT4S*`;
 - workbook do cliente (Cimed, O Boticário, John Deere);
 - formato do SELECT;
 - classes de ação, mensagens e LUW;
@@ -165,7 +166,7 @@ Responda essas perguntas ou peça para ela consultar o sistema pelo MCP do SAP.
 | Codex CLI | `codex plugin marketplace upgrade` e depois `codex plugin add redware-abap@redware` |
 | Codex Desktop | Na tela **Plugins**, use o botão de atualizar (↻) e reinstale o plugin se a versão mudar |
 
-A versão atual aparece no detalhe do plugin (por exemplo, `0.3.0`). As mudanças de cada versão estão em [docs/changelog.md](docs/changelog.md).
+A versão atual aparece no detalhe do plugin (por exemplo, `0.4.0`). As mudanças de cada versão estão em [docs/changelog.md](docs/changelog.md).
 
 ---
 
