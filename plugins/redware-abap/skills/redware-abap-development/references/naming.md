@@ -56,12 +56,12 @@ Every **new** CDS object (data definition and access control) created in a packa
 
 | Layer | Prefix | Purpose | May consume | Consumed by |
 |---|---|---|---|---|
-| Basic | `ZNX4SB_` | The most basic view over one source: no joins, no filters (`where`), relations only as `association`. Never accessed directly by ABAP or apps. | one table / SAP standard view | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SVH_` |
+| Basic | `ZNX4SB_` | The most basic view over one source: no joins, relations only as `association`; `where` only for fixed technical filters (e.g. deleted/inactive records), never business filters. Never accessed directly by ABAP or apps. | one table / SAP standard view | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SVH_` |
 | System | `ZNX4SS_` | Product system data: users, hostnames, theme, settings and similar. | tables, `ZNX4SB_` | any layer |
 | Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_` |
 | Consumption | `ZNX4SC_` | Final view, used in ABAP `SELECT`s and Fiori apps. Carries associations, authorization (`@AccessControl.authorizationCheck: #CHECK`) and UI annotations. **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/Fiori only |
 | Value help | `ZNX4SVH_` | Value helps (`@ObjectModel.dataCategory: #VALUE_HELP`, `@Consumption.valueHelpDefinition` targets). | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | annotations of other views, apps |
-| Access control | `ZNX4SA_` | DCL. Same entity name as the view it protects, with `A` in place of the layer letter. | — | — |
+| Access control | `ZNX4SA_` | DCL, only for consumption views: `ZNX4SC_<Entity>` → `ZNX4SA_<Entity>`. Other layers do not get a DCL. | — | — |
 
 Examples:
 
@@ -71,7 +71,7 @@ Examples:
 Rules:
 
 - This is the Next4S product standard and deliberately differs from SAP VDM (`I_`/`C_`) and from RW-NAM-001: do not copy the legacy names found in these packages (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`). Existing objects keep their names when maintained; do not rename them unless asked.
-- Need a join or filter on a basic? Create a `ZNX4SI_` view on top of it instead.
+- Need a join or a business filter on a basic? Create a `ZNX4SI_` view on top of it instead.
 - Need data from a `ZNX4SC_` in another view? Move the logic to a `ZNX4SI_` and let both consume it.
 - DDLS names are limited to 30 characters, so keep the entity name short (`ZNX4SVH_` already uses 8).
 - Only inside `ZNEXT4S*` packages; never in customer projects (RW-NAM-002).
