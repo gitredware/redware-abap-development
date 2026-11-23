@@ -166,7 +166,7 @@ Responda essas perguntas ou peça para ela consultar o sistema pelo MCP do SAP.
 | Codex CLI | `codex plugin marketplace upgrade` e depois `codex plugin add redware-abap@redware` |
 | Codex Desktop | Na tela **Plugins**, use o botão de atualizar (↻) e reinstale o plugin se a versão mudar |
 
-A versão atual aparece no detalhe do plugin (por exemplo, `0.4.0`). As mudanças de cada versão estão em [docs/changelog.md](docs/changelog.md).
+A versão atual aparece no detalhe do plugin (por exemplo, `0.4.1`). As mudanças de cada versão estão em [docs/changelog.md](docs/changelog.md).
 
 ---
 

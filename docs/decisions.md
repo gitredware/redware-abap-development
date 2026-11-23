@@ -136,7 +136,7 @@ Objective correctness (security, data integrity, functional behaviour, release c
   - `I` intermediate — joins, aggregations, preparation for consumption; consumes `B`, `S` and other `I`;
   - `C` consumption — final view for ABAP `SELECT`s and Fiori; carries associations, authorization and annotations; never consumed by another CDS;
   - `VH` value help;
-  - `A` access control — only for consumption views, same entity name (`ZNX4SC_ConferenceOrder` → `ZNX4SA_ConferenceOrder`); other layers get no DCL.
+  - `A` access control — only for consumption views, same entity name in UPPER_SNAKE_CASE (`ZNX4SC_ConferenceOrder` → `ZNX4SA_CONFERENCE_ORDER`); other layers get no DCL.
 - **Exceptions:** existing objects (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`) keep their names. Overrides RW-NAM-001 and RW-NAM-006 inside these packages.
 - **Origin:** Team decision (Luiz), 2026-11-23, Next4S product standard (handwritten layer sketch). Checked in Simple Lab "Novo" (`S4H/050`): no `ZNX4S*` CDS exists yet; the pattern applies to new objects.
 - **Status:** Confirmed.
