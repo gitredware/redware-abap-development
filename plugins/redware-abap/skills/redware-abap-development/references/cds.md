@@ -7,9 +7,13 @@ Read when creating, changing or reviewing CDS views or RAP objects.
 1. Search for a released standard view (`I_*`, release contract C1) that covers the need, preferring those SAP recommends. Verify it exists in the target system; never invent view names.
 2. If a custom view is needed, build it on top of SAP standard views, not raw tables, whenever possible.
 3. Only when no standard base exists, select from tables, following SAP VDM conventions:
-   - names `ZI_` / `ZC_` / `ZR_` when the environment has no pattern (RW-NAM-006);
+   - names `ZI_` / `ZC_` / `ZR_` when the environment has no pattern (RW-NAM-006); in `ZNEXT4S*` packages the Next4S layers `ZNX4SB_` / `ZNX4SS_` / `ZNX4SI_` / `ZNX4SC_` / `ZNX4SVH_` / `ZNX4SA_` (RW-NAM-009);
    - elements with English business names in UpperCamelCase, as SAP does: `matnr as Material`, `werks as Plant`, `maktx as MaterialName`;
    - source aliases with business names: `as BillingDocument`, `as Conditions`.
+
+## Next4S layers (`ZNEXT4S*` packages, RW-NAM-009)
+
+Build the stack bottom-up: `ZNX4SB_` (one source, associations only, no join/`where`) → `ZNX4SI_` (joins, aggregations, preparation) → `ZNX4SC_` (final: associations, authorization, annotations; consumed only by ABAP and Fiori, never by another CDS). `ZNX4SS_` holds product system data (users, hostnames, theme), `ZNX4SVH_` value helps, and `ZNX4SA_<Entity>` is the DCL of `ZNX4SC_<Entity>`.
 
 ## RW-CDS-001 — `define view entity` (Contextual: ABAP 7.55 / S/4HANA 2020 or newer)
 

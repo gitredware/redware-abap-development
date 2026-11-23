@@ -38,3 +38,9 @@ No rule changed in substance.
 - Verified locally (isolated config dirs): `claude plugin validate . --strict` ✔, Claude Code 2.1.285 install ✔ (1 skill, no other components), Codex 0.162.1 marketplace add + plugin add ✔, `npx skills add <path> --list` finds the skill ✔.
 - Remote install verified after push to private `main` (isolated config, HTTPS + gh credentials): Claude Code ✔, Codex ✔.
 - `docs/installation.md`: prerequisites, macOS/Windows, updates, `npx skills`, git-clone fallback, release steps.
+
+## 2026-11-23 — Skill v0.4: Next4S CDS layers (RW-NAM-009)
+
+- New rule RW-NAM-009: new CDS objects in `ZNEXT4S*` packages use `ZNX4SB_` (basic), `ZNX4SS_` (system), `ZNX4SI_` (intermediate), `ZNX4SC_` (consumption), `ZNX4SVH_` (value help), `ZNX4SA_` (access control, same entity name as the protected view). Team decision; Next4S product standard.
+- RW-NAM-002 table and RW-NAM-006 point to the new rule; `cds.md` describes the layer stack; `SKILL.md` core rules list it.
+- Plugin version 0.4.0.

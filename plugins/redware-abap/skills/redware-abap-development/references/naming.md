@@ -30,7 +30,7 @@ Redware and Next4S sell SAP products as SaaS. Their prefixes are reserved for ob
 | Next4S CheckSpot | `ZNXTCKS*`, `ZNEXT4S*` | `ZNEXT4S_CHECKSPOT`, `ZNEXT4S_CHECKSPOT_BDSET` |
 | Redware Material Solution | `ZRDWMS*`, `ZRDW*` | `ZRDW_MATERIAL_SOLUTION` |
 | Simple WMS (legacy, now Next4S) | `ZSWMS*`, `ZSLAB*` | `ZSIMPLE_RECEIPT`, `ZSIMPLE_LAB`, other `ZSIMPLE_*` |
-| New Next4S objects | `ZNEXT4S*`, `ZNXT*` | Next4S product packages |
+| New Next4S objects | `ZNEXT4S*`, `ZNXT*`; CDS: `ZNX4S*` (RW-NAM-009) | Next4S product packages (`ZNEXT4S*`) |
 
 Also never reuse a product's utility class (e.g. its `get_bapiret2`) in a customer project; create the project's own.
 
@@ -46,6 +46,35 @@ Without an environment pattern prefer the `TT` form.
 ### RW-NAM-006 — CDS names (Recommended)
 
 Without an environment pattern use SAP VDM prefixes: `ZI_` interface/basic view, `ZC_` consumption/projection, `ZR_` RAP root — entity name in UpperCamelCase like SAP (`ZI_SalesOrderItem`, `ZC_CommissionHeader`). Details in [cds.md](cds.md).
+Exception: new CDS objects in `ZNEXT4S*` packages follow RW-NAM-009.
+
+### RW-NAM-009 — Next4S CDS layers in `ZNEXT4S*` packages (Mandatory)
+
+Every **new** CDS object (data definition and access control) created in a package starting with `ZNEXT4S` is named:
+
+`ZNX4S` + layer letter(s) + `_` + EntityName in UpperCamelCase (English, business name).
+
+| Layer | Prefix | Purpose | May consume | Consumed by |
+|---|---|---|---|---|
+| Basic | `ZNX4SB_` | The most basic view over one source: no joins, no filters (`where`), relations only as `association`. Never accessed directly by ABAP or apps. | one table / SAP standard view | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SVH_` |
+| System | `ZNX4SS_` | Product system data: users, hostnames, theme, settings and similar. | tables, `ZNX4SB_` | any layer |
+| Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_` |
+| Consumption | `ZNX4SC_` | Final view, used in ABAP `SELECT`s and Fiori apps. Carries associations, authorization (`@AccessControl.authorizationCheck: #CHECK`) and UI annotations. **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/Fiori only |
+| Value help | `ZNX4SVH_` | Value helps (`@ObjectModel.dataCategory: #VALUE_HELP`, `@Consumption.valueHelpDefinition` targets). | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | annotations of other views, apps |
+| Access control | `ZNX4SA_` | DCL. Same entity name as the view it protects, with `A` in place of the layer letter. | — | — |
+
+Examples:
+
+- `ZNX4SB_StorageLocations`, `ZNX4SI_ConferenceItems`, `ZNX4SC_ConferenceOrder`, `ZNX4SVH_Plants`, `ZNX4SS_UserSettings`.
+- Access control of `ZNX4SC_ConferenceOrder` → `ZNX4SA_ConferenceOrder`.
+
+Rules:
+
+- This is the Next4S product standard and deliberately differs from SAP VDM (`I_`/`C_`) and from RW-NAM-001: do not copy the legacy names found in these packages (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`). Existing objects keep their names when maintained; do not rename them unless asked.
+- Need a join or filter on a basic? Create a `ZNX4SI_` view on top of it instead.
+- Need data from a `ZNX4SC_` in another view? Move the logic to a `ZNX4SI_` and let both consume it.
+- DDLS names are limited to 30 characters, so keep the entity name short (`ZNX4SVH_` already uses 8).
+- Only inside `ZNEXT4S*` packages; never in customer projects (RW-NAM-002).
 
 ### RW-ODT-001 — SEGW-generated classes (Mandatory)
 
