@@ -45,6 +45,6 @@ No rule changed in substance.
 - RW-NAM-002 table and RW-NAM-006 point to the new rule; `cds.md` describes the layer stack; `SKILL.md` core rules list it.
 - Plugin version 0.4.0.
 
-## 2026-11-23 — Skill v0.4.1: access control names in UPPER_SNAKE_CASE (RW-NAM-009)
+## 2026-11-23 — Skill v0.4.1: Next4S CDS names in UPPER_SNAKE_CASE (RW-NAM-009)
 
-- Access controls of Next4S consumption views use the entity name in uppercase with underscores between words: `ZNX4SC_ConferenceOrder` → `ZNX4SA_CONFERENCE_ORDER` (was `ZNX4SA_ConferenceOrder`). Team decision.
+- All new CDS names in `ZNEXT4S*` packages (every layer, including access controls) use UPPER_SNAKE_CASE: `ZNX4SC_CONFERENCE_ORDER` / `ZNX4SA_CONFERENCE_ORDER` (was `ZNX4SC_ConferenceOrder` / `ZNX4SA_ConferenceOrder`). Element names inside the views keep UpperCamelCase. Team decision.

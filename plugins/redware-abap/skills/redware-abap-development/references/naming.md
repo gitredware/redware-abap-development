@@ -52,7 +52,7 @@ Exception: new CDS objects in `ZNEXT4S*` packages follow RW-NAM-009.
 
 Every **new** CDS object (data definition and access control) created in a package starting with `ZNEXT4S` is named:
 
-`ZNX4S` + layer letter(s) + `_` + EntityName in UpperCamelCase (English, business name). Exception: access controls (`ZNX4SA_`) use UPPER_SNAKE_CASE.
+`ZNX4S` + layer letter(s) + `_` + ENTITY_NAME in UPPER_SNAKE_CASE (English business name, uppercase, one underscore between words). Never UpperCamelCase in these packages. Element names inside the view keep UpperCamelCase (RW-CDS-002).
 
 | Layer | Prefix | Purpose | May consume | Consumed by |
 |---|---|---|---|---|
@@ -61,19 +61,20 @@ Every **new** CDS object (data definition and access control) created in a packa
 | Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_` |
 | Consumption | `ZNX4SC_` | Final view, used in ABAP `SELECT`s and Fiori apps. Carries associations, authorization (`@AccessControl.authorizationCheck: #CHECK`) and UI annotations. **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/Fiori only |
 | Value help | `ZNX4SVH_` | Value helps (`@ObjectModel.dataCategory: #VALUE_HELP`, `@Consumption.valueHelpDefinition` targets). | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | annotations of other views, apps |
-| Access control | `ZNX4SA_` | DCL, only for consumption views. Same entity name as the protected `ZNX4SC_`, but in UPPER_SNAKE_CASE: one underscore between words. Other layers do not get a DCL. | — | — |
+| Access control | `ZNX4SA_` | DCL, only for consumption views. Same entity name as the protected `ZNX4SC_`. Other layers do not get a DCL. | — | — |
 
 Examples:
 
-- `ZNX4SB_StorageLocations`, `ZNX4SI_ConferenceItems`, `ZNX4SC_ConferenceOrder`, `ZNX4SVH_Plants`, `ZNX4SS_UserSettings`.
-- Access control of `ZNX4SC_ConferenceOrder` → `ZNX4SA_CONFERENCE_ORDER` (not `ZNX4SA_ConferenceOrder`).
+- `ZNX4SB_STORAGE_LOCATIONS`, `ZNX4SI_CONFERENCE_ITEMS`, `ZNX4SC_CONFERENCE_ORDER`, `ZNX4SVH_PLANTS`, `ZNX4SS_USER_SETTINGS`.
+- Access control of `ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`.
+- Wrong: `ZNX4SC_ConferenceOrder`, `ZNX4SA_ConferenceOrder`.
 
 Rules:
 
 - This is the Next4S product standard and deliberately differs from SAP VDM (`I_`/`C_`) and from RW-NAM-001: do not copy the legacy names found in these packages (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`). Existing objects keep their names when maintained; do not rename them unless asked.
 - Need a join or a business filter on a basic? Create a `ZNX4SI_` view on top of it instead.
 - Need data from a `ZNX4SC_` in another view? Move the logic to a `ZNX4SI_` and let both consume it.
-- DDLS names are limited to 30 characters, so keep the entity name short (`ZNX4SVH_` already uses 8).
+- DDLS names are limited to 30 characters, so keep the entity name short (`ZNX4SVH_` already uses 8); abbreviate words if needed, keeping the underscores.
 - Only inside `ZNEXT4S*` packages; never in customer projects (RW-NAM-002).
 
 ### RW-ODT-001 — SEGW-generated classes (Mandatory)

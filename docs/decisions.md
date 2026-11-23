@@ -130,13 +130,13 @@ Objective correctness (security, data integrity, functional behaviour, release c
 
 ### RW-NAM-009 — Next4S CDS layers in `ZNEXT4S*` packages
 - **Level:** Mandatory
-- **Rule:** New CDS objects in packages starting with `ZNEXT4S` are named `ZNX4S<layer>_<EntityName>` (UpperCamelCase):
+- **Rule:** New CDS objects in packages starting with `ZNEXT4S` are named `ZNX4S<layer>_<ENTITY_NAME>` in UPPER_SNAKE_CASE (`ZNX4SC_CONFERENCE_ORDER`), never UpperCamelCase; element names inside the views keep UpperCamelCase (RW-CDS-002):
   - `B` basic — no joins, associations only; `where` only for fixed technical filters (deleted/inactive records), never business filters; not accessed directly by ABAP/apps;
   - `S` system — users, hostnames, theme, settings;
   - `I` intermediate — joins, aggregations, preparation for consumption; consumes `B`, `S` and other `I`;
   - `C` consumption — final view for ABAP `SELECT`s and Fiori; carries associations, authorization and annotations; never consumed by another CDS;
   - `VH` value help;
-  - `A` access control — only for consumption views, same entity name in UPPER_SNAKE_CASE (`ZNX4SC_ConferenceOrder` → `ZNX4SA_CONFERENCE_ORDER`); other layers get no DCL.
+  - `A` access control — only for consumption views, same entity name (`ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`); other layers get no DCL.
 - **Exceptions:** existing objects (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`) keep their names. Overrides RW-NAM-001 and RW-NAM-006 inside these packages.
 - **Origin:** Team decision (Luiz), 2026-11-23, Next4S product standard (handwritten layer sketch). Checked in Simple Lab "Novo" (`S4H/050`): no `ZNX4S*` CDS exists yet; the pattern applies to new objects.
 - **Status:** Confirmed.
