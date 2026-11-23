@@ -125,6 +125,20 @@ Objective correctness (security, data integrity, functional behaviour, release c
 - **Level:** Recommended
 - **Rule:** When the customer environment has no CDS naming pattern, use SAP VDM prefixes: `ZI_` (interface/basic), `ZC_` (consumption/projection), `ZR_` (RAP root/business object), with the entity name in UpperCamelCase as SAP does (`ZI_SalesOrderItem`, `ZC_CommissionHeader`).
 - **Origin:** Interview, 2026-10-15. Existing `Z<proj>DDL_*` names (e.g. `ZCOMDDL_*`) are an environment pattern, not a Redware standard.
+- **Exception:** `ZNEXT4S*` packages use RW-NAM-009.
+- **Status:** Confirmed.
+
+### RW-NAM-009 — Next4S CDS layers in `ZNEXT4S*` packages
+- **Level:** Mandatory
+- **Rule:** New CDS objects in packages starting with `ZNEXT4S` are named `ZNX4S<layer>_<EntityName>` (UpperCamelCase):
+  - `B` basic — no joins, no filters, associations only; not accessed directly by ABAP/apps;
+  - `S` system — users, hostnames, theme, settings;
+  - `I` intermediate — joins, aggregations, preparation for consumption; consumes `B`, `S` and other `I`;
+  - `C` consumption — final view for ABAP `SELECT`s and Fiori; carries associations, authorization and annotations; never consumed by another CDS;
+  - `VH` value help;
+  - `A` access control — same entity name as the protected view (`ZNX4SC_ConferenceOrder` → `ZNX4SA_ConferenceOrder`).
+- **Exceptions:** existing objects (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`) keep their names. Overrides RW-NAM-001 and RW-NAM-006 inside these packages.
+- **Origin:** Team decision (Luiz), 2026-11-23, Next4S product standard (handwritten layer sketch). Checked in Simple Lab "Novo" (`S4H/050`): no `ZNX4S*` CDS exists yet; the pattern applies to new objects.
 - **Status:** Confirmed.
 
 ---

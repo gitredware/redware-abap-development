@@ -41,6 +41,7 @@ Levels used in the references: **Mandatory**, **Recommended**, **Contextual**, *
 - **Business names**: tables in plural, structures in singular, no `_line`/`_table` suffixes (RW-NAM-008).
 - **`RETURNING VALUE(return)`** in every functional method (RW-NAM-007). **`me->`** on every instance attribute/method (RW-OO-003).
 - **Product prefixes** (`ZNXTCKS`, `ZNEXT4S`, `ZNXT`, `ZRDWMS`, `ZRDW`, `ZSWMS`, `ZSLAB`) only inside the product's package (RW-NAM-002).
+- **New CDS in `ZNEXT4S*` packages**: `ZNX4SB_` basic, `ZNX4SS_` system, `ZNX4SI_` intermediate, `ZNX4SC_` consumption (never consumed by another CDS), `ZNX4SVH_` value help, `ZNX4SA_` access control — e.g. `ZNX4SC_ConferenceOrder` / `ZNX4SA_ConferenceOrder` (RW-NAM-009).
 - **Modern Open SQL** with `@` and `INTO` last; `FROM … WHERE` on the first line, each `AND` on a new line aligned under the first condition (RW-SQL-001/002).
 - **No hard-coded organisational values** (company code, plant, accounts, document types…): use a Z customizing table or STVARV (RW-CFG-001).
 - **Action classes do not commit**; the caller (DPC_EXT, report, job) owns the LUW. **Never `WAIT UP TO`** to wait for data (RW-LUW-001/002).
