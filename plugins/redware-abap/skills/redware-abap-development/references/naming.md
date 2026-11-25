@@ -30,7 +30,7 @@ Redware and Next4S sell SAP products as SaaS. Their prefixes are reserved for ob
 | Next4S CheckSpot | `ZNXTCKS*`, `ZNEXT4S*` | `ZNEXT4S_CHECKSPOT`, `ZNEXT4S_CHECKSPOT_BDSET` |
 | Redware Material Solution | `ZRDWMS*`, `ZRDW*` | `ZRDW_MATERIAL_SOLUTION` |
 | Simple WMS (legacy, now Next4S) | `ZSWMS*`, `ZSLAB*` | `ZSIMPLE_RECEIPT`, `ZSIMPLE_LAB`, other `ZSIMPLE_*` |
-| New Next4S objects | `ZNEXT4S*`, `ZNXT*`; CDS: `ZNX4S*` (RW-NAM-009) | Next4S product packages (`ZNEXT4S*`) |
+| Next4S platform (new objects) | `ZNX4S*` namespace for every object type (RW-NAM-010); CDS layers in RW-NAM-009 | `ZNEXT4S_ERP_ADDON` (S/4HANA), `ZNEXT4S_DICTIONARY`, `ZNEXT4S_CODE`, `ZNEXT4S_VIEW`, `ZNEXT4S_API` (EWM) |
 
 Also never reuse a product's utility class (e.g. its `get_bapiret2`) in a customer project; create the project's own.
 
@@ -42,6 +42,7 @@ A DDIC table type reuses the number of its base structure or table; the suffix/i
 - `ZSDS0001` → `ZSDTT0001` or `ZSDS0001_TAB`
 
 Without an environment pattern prefer the `TT` form.
+Exception: Next4S platform packages always use the `_TAB` suffix (`ZNX4SS0001_TAB`, RW-NAM-010).
 
 ### RW-NAM-006 — CDS names (Recommended)
 
@@ -56,16 +57,19 @@ Every **new** CDS object (data definition and access control) created in a packa
 
 | Layer | Prefix | Purpose | May consume | Consumed by |
 |---|---|---|---|---|
-| Basic | `ZNX4SB_` | The most basic view over one source: no joins, relations only as `association`; `where` only for fixed technical filters (e.g. deleted/inactive records), never business filters. Never accessed directly by ABAP or apps. | one table / SAP standard view | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SVH_` |
-| System | `ZNX4SS_` | Product system data: users, hostnames, theme, settings and similar. | tables, `ZNX4SB_` | any layer |
-| Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_` |
-| Consumption | `ZNX4SC_` | Final view, used in ABAP `SELECT`s and Fiori apps. Carries associations, authorization (`@AccessControl.authorizationCheck: #CHECK`) and UI annotations. **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/Fiori only |
+| Basic | `ZNX4SB_` | The most basic view over one source: no joins, relations only as `association`; `where` only for fixed technical filters (e.g. deleted/inactive records), never business filters. Never accessed directly by ABAP or apps. | one table / SAP standard view | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SP_`, `ZNX4SVH_` |
+| System | `ZNX4SS_` | System data for the apps: user settings, system settings, hostnames, theme and similar. | tables, `ZNX4SB_` | any layer |
+| Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SP_` |
+| Consumption | `ZNX4SC_` | Final business view, the highest level of the stack (material, batch, conference order, customizing). Consumed by the UI5 apps and by ABAP (`SELECT`s, the object's class, its API). Carries associations and authorization (`@AccessControl.authorizationCheck: #CHECK`). **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/UI5 only |
+| Application consumption | `ZNX4SP_` | Exclusively for the UI5 apps: data the apps need that has no business meaning (e.g. app state, UI-only helpers). Never holds business data — that is `ZNX4SC_`. **Never consumed by another CDS.** | tables, `ZNX4SB_`, `ZNX4SS_` | UI5 apps / their OData only |
 | Value help | `ZNX4SVH_` | Value helps (`@ObjectModel.dataCategory: #VALUE_HELP`, `@Consumption.valueHelpDefinition` targets). | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | annotations of other views, apps |
-| Access control | `ZNX4SA_` | DCL, only for consumption views. Same entity name as the protected `ZNX4SC_`. Other layers do not get a DCL. | — | — |
+| Access control | `ZNX4SA_` | DCL, mandatory for `ZNX4SC_`, optional for `ZNX4SP_` (only when the app data needs an authorization check). Same entity name as the protected view. Other layers do not get a DCL. | — | — |
 
 Examples:
 
 - `ZNX4SB_STORAGE_LOCATIONS`, `ZNX4SI_CONFERENCE_ITEMS`, `ZNX4SC_CONFERENCE_ORDER`, `ZNX4SVH_PLANTS`, `ZNX4SS_USER_SETTINGS`.
+- Platform objects documented in Confluence: `ZNX4SC_MATERIAL_PLANT`, `ZNX4SC_BATCH`, `ZNX4SC_CONFERENCE_HDR`, `ZNX4SC_CONF_INCIDENT_HDR`.
+- Views over customizing tables end in `_CFG`: `ZNX4SC_PLANT_CFG`, `ZNX4SC_CONF_SCENARIO_CFG`.
 - Access control of `ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`.
 - Wrong: `ZNX4SC_ConferenceOrder`, `ZNX4SA_ConferenceOrder`.
 
@@ -73,9 +77,82 @@ Rules:
 
 - This is the Next4S product standard and deliberately differs from SAP VDM (`I_`/`C_`) and from RW-NAM-001: do not copy the legacy names found in these packages (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`). Existing objects keep their names when maintained; do not rename them unless asked.
 - Need a join or a business filter on a basic? Create a `ZNX4SI_` view on top of it instead.
-- Need data from a `ZNX4SC_` in another view? Move the logic to a `ZNX4SI_` and let both consume it.
-- DDLS names are limited to 30 characters, so keep the entity name short (`ZNX4SVH_` already uses 8); abbreviate words if needed, keeping the underscores.
+- Need data from a `ZNX4SC_` / `ZNX4SP_` in another view? Move the logic to a `ZNX4SI_` and let both consume it.
+- Which layer for app-related data? Business data shown in an app → `ZNX4SC_` (also usable by ABAP). User/system settings → `ZNX4SS_`. App-only technical data with no business meaning (app state) → `ZNX4SP_`.
+- DDLS names are limited to 30 characters, so keep the entity name short (`ZNX4SVH_` already uses 8); abbreviate words if needed, keeping the underscores. Use the abbreviations already in use (`CONF`, `HDR`, `ITM`, `REC`, `STGE_LOC`, `CFG`, see RW-NAM-010).
+- In the platform, CDS objects live in `ZNEXT4S_VIEW` (EWM) or `ZNEXT4S_ERP_ADDON` (S/4HANA) (RW-NAM-010).
 - Only inside `ZNEXT4S*` packages; never in customer projects (RW-NAM-002).
+
+### RW-NAM-010 — Next4S platform namespace `ZNX4S` (Mandatory)
+
+Source: Next4S Confluence, space NX4S — pages *ABAP Namespace*, *Naming Conventions* and the business-object pages (*Configurações*, *Ordem de Conferência*, *Material*, *Lote*, *Unidade Comercial*). When the Confluence is reachable (Atlassian MCP), check it for the latest list of objects before creating one.
+
+Every **new** repository object of the Next4S platform is named `ZNX4S` + object abbreviation + description or sequential number. Descriptions are English technical names in UPPER_SNAKE_CASE from the glossary below.
+
+#### Packages
+
+| System | Package | Contents |
+|---|---|---|
+| S/4HANA | `ZNEXT4S_ERP_ADDON` | RFC function modules, classes and CDS the platform needs on the ERP side |
+| EWM | `ZNEXT4S_DICTIONARY` | Database tables, search helps, domains, data elements, structures, table types, transactions, maintenance views (with their function group), authorization objects |
+| EWM | `ZNEXT4S_CODE` | Programs, classes, interfaces, includes, function groups, enhancement spots |
+| EWM | `ZNEXT4S_VIEW` | CDS (RW-NAM-009) |
+| EWM | `ZNEXT4S_API` | Gateway (SEGW) services and their MPC/DPC classes |
+
+Put each object in the package of its type.
+
+#### Object names
+
+| Object | Pattern | Example |
+|---|---|---|
+| Data element | `ZNX4SDE_<DESCRIPTION>` | `ZNX4SDE_CONFERENCE_SCENARIO` |
+| Domain | `ZNX4SDO_<DESCRIPTION>` — same description as its data element | `ZNX4SDO_CONFERENCE_SCENARIO` |
+| Structure | `ZNX4SS<nnnn>` | `ZNX4SS0001` |
+| Table type | line type + `_TAB` | `ZNX4SS0001_TAB`, `ZNX4S_CONF_HDR_TAB` |
+| Customizing table | `ZNX4ST<nnnn>` | `ZNX4ST0003` (cenários de conferência) |
+| Transactional (application) table | `ZNX4S_<DESCRIPTION>` | `ZNX4S_CONF_HDR`, `ZNX4S_CONF_ITM` |
+| Search help | `ZNX4SSH<nnnn>` | `ZNX4SSH0001` |
+| Authorization object | `ZNX4SOB<nnn>` | `ZNX4SOB003` (ordem de conferência) |
+| CDS | `ZNX4S<layer>_<DESCRIPTION>` (RW-NAM-009) | `ZNX4SC_MATERIAL_PLANT` |
+| Class | `ZNX4SCL_<DESCRIPTION>` | `ZNX4SCL_CONFERENCE_ORDER`, `ZNX4SCL_MATERIAL` |
+| Gateway service | `ZNX4S_<DESCRIPTION>_SRV` | `ZNX4S_MATERIAL_SRV`, `ZNX4S_CUSTOMIZING_SRV` |
+| Customizing transaction | `ZNX4SCONFIG<nnnn>` | `ZNX4SCONFIG0001` |
+| RF transaction | `ZNX4SRF<conference scenario>` | `ZNX4SRF` + scenario code |
+| Transaction | `ZNX4STR<nnnn>` | `ZNX4STR0001` |
+| Program | `ZNX4SPR<nnnn>` | `ZNX4SPR0001` |
+| Migration program | `ZNX4SMIG<nnnn>` | `ZNX4SMIG0001` |
+| Message class | `ZNX4SMC<nnnn>` | `ZNX4SMC0001` |
+| View cluster (customizing) | `ZNX4SCLT<nnnn>` | `ZNX4SCLT0001` |
+| Smart Form | `ZNX4SSF<nnnn>` | `ZNX4SSF0001` |
+
+Rules:
+
+- **Sequential numbers**: four digits (`0001`), except authorization objects (three digits, the name is limited to 10 characters). Take the next free number from the system (`SELECT obj_name FROM tadir WHERE obj_name LIKE 'ZNX4ST%'`) and from the Confluence object pages; never reuse a number. Without system access, mark the number as assumed.
+- **Customizing or transactional?** Customizing tables (delivery class `C`, maintained in SM30/view cluster: centers, storage locations, scenarios, screen control, rules) take `T` + sequential. Application data (orders, items, records, incidents, logs) takes a description.
+- **Transactional table names** are limited to 16 characters, so after `ZNX4S_` there are 10 left: short object abbreviation + `_` + three-letter part: `ZNX4S_CONF_HDR` (header), `_ITM` (item), `_REC` (records), `_INH` / `_INO` / `_INE` / `_INA` (incident header / objects / events / attachments). Reuse the object abbreviation already used by the business object.
+- **One class and one service per business object**: `ZNX4SCL_MATERIAL` + `ZNX4S_MATERIAL_SRV` + `ZNX4SC_MATERIAL_*`. Sub-objects get their own class (`ZNX4SCL_CONFERENCE_RECORD`, `ZNX4SCL_CONFERENCE_INCIDENT`).
+- **Not defined in Confluence** (interfaces, function groups, includes, enhancement spots, exception classes, MPC/DPC class names): follow the existing objects of the target package (RW-NAM-001); if there are none, ask and mark the name as assumed. Never fall back to `ZNEXT4S*` / `ZNXT*` object names.
+- Overrides RW-NAM-001 and RW-NAM-005 (`TT` form) inside these packages. Existing objects keep their names when maintained.
+- Legacy CheckSpot packages (`ZNEXT4S_CHECKSPOT*`) keep `ZNXTCKS*` for new non-CDS objects; their new CDS follow RW-NAM-009.
+- Only inside Next4S product packages; never in customer projects (RW-NAM-002).
+
+#### Glossary (Confluence *Naming Conventions*)
+
+Use these technical names as `<DESCRIPTION>` in every object name, and their English forms in variables and CDS elements.
+
+| Português | English | Technical |
+|---|---|---|
+| Cenário de conferência | Conference scenario | `CONFERENCE_SCENARIO` |
+| Ordem de conferência | Conference order | `CONFERENCE_ORDER` |
+| Registro de conferência | Conference record | `CONFERENCE_RECORD` |
+| ID registro de conferência | Conference record ID | `CONFERENCE_RECORD_ID` |
+| Incidente de conferência | Conference incident | `CONFERENCE_INCIDENT` |
+| Score de conferência | Conference score | `CONFERENCE_SCORE` |
+| Centro | Plant | `PLANT` |
+| Depósito | Storage location | `STORAGE_LOCATION` |
+| Unidade comercial | Handling unit | `HANDLING_UNIT` |
+
+For a business term not in the glossary, ask the team and suggest adding it to the Confluence page.
 
 ### RW-ODT-001 — SEGW-generated classes (Mandatory)
 
