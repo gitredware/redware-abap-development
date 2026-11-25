@@ -50,7 +50,7 @@ Objective correctness (security, data integrity, functional behaviour, release c
   | Redware Material Solution | `ZRDWMS*`, `ZRDW*` | `ZRDW_MATERIAL_SOLUTION` |
   | Simple WMS (legacy products, now Next4S) | `ZSWMS*`, `ZSLAB*` | `ZSIMPLE_RECEIPT`, `ZSIMPLE_LAB` (and other `ZSIMPLE_*`) |
 
-  New Next4S product objects use `ZNEXT4S*` / `ZNXT*`.
+  New Next4S platform objects use the `ZNX4S*` namespace (RW-NAM-010) in the packages `ZNEXT4S_ERP_ADDON` (S/4HANA), `ZNEXT4S_DICTIONARY`, `ZNEXT4S_CODE`, `ZNEXT4S_VIEW`, `ZNEXT4S_API` (EWM).
 - **Origin:** Interview (Luiz), 2026-10-15.
 - **Status:** Confirmed.
 
@@ -132,13 +132,25 @@ Objective correctness (security, data integrity, functional behaviour, release c
 - **Level:** Mandatory
 - **Rule:** New CDS objects in packages starting with `ZNEXT4S` are named `ZNX4S<layer>_<ENTITY_NAME>` in UPPER_SNAKE_CASE (`ZNX4SC_CONFERENCE_ORDER`), never UpperCamelCase; element names inside the views keep UpperCamelCase (RW-CDS-002):
   - `B` basic — no joins, associations only; `where` only for fixed technical filters (deleted/inactive records), never business filters; not accessed directly by ABAP/apps;
-  - `S` system — users, hostnames, theme, settings;
+  - `S` system — system data for the apps: user settings, system settings, hostnames, theme;
   - `I` intermediate — joins, aggregations, preparation for consumption; consumes `B`, `S` and other `I`;
-  - `C` consumption — final view for ABAP `SELECT`s and Fiori; carries associations, authorization and annotations; never consumed by another CDS;
+  - `C` consumption — final business view, highest level of the stack; consumed by UI5 apps and ABAP; carries associations and authorization; never consumed by another CDS;
+  - `P` application consumption — exclusively for the UI5 apps, data with no business meaning (e.g. app state); never business data; never consumed by another CDS;
   - `VH` value help;
-  - `A` access control — only for consumption views, same entity name (`ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`); other layers get no DCL.
+  - `A` access control — mandatory for `C`, optional for `P` (only when the app data needs an authorization check), same entity name (`ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`); other layers get no DCL;
+  - views over customizing tables end in `_CFG` (`ZNX4SC_PLANT_CFG`).
 - **Exceptions:** existing objects (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`) keep their names. Overrides RW-NAM-001 and RW-NAM-006 inside these packages.
-- **Origin:** Team decision (Luiz), 2026-11-23, Next4S product standard (handwritten layer sketch). Checked in Simple Lab "Novo" (`S4H/050`): no `ZNX4S*` CDS exists yet; the pattern applies to new objects.
+- **Origin:** Team decision (Luiz), 2026-11-23, Next4S product standard (handwritten layer sketch). Checked in Simple Lab "Novo" (`S4H/050`): no `ZNX4S*` CDS exists yet; the pattern applies to new objects. `P` layer and `_CFG` suffix from the Next4S Confluence (NX4S *ABAP Namespace*, *Configurações*), 2026-11-25.
+- **Status:** Confirmed.
+
+### RW-NAM-010 — Next4S platform namespace `ZNX4S`
+- **Level:** Mandatory
+- **Rule:** Every new Next4S platform object is named `ZNX4S` + object abbreviation + description or four-digit sequential, and lives in the package of its type:
+  - packages: `ZNEXT4S_ERP_ADDON` (S/4HANA: RFC, classes, CDS); EWM: `ZNEXT4S_DICTIONARY` (tables, search helps, domains, data elements, structures, table types, transactions, maintenance views, authorization objects), `ZNEXT4S_CODE` (programs, classes, interfaces, includes, function groups, enhancement spots), `ZNEXT4S_VIEW` (CDS), `ZNEXT4S_API` (Gateway services, MPC/DPC);
+  - `DE` + description (data element), `DO` + description of the DE (domain), `S` + seq (structure), line type + `_TAB` (table type), `T` + seq (customizing table), `_` + description (transactional table, ≤ 16 chars: `ZNX4S_CONF_HDR`), `SH` + seq (search help), `OB` + 3-digit seq (authorization object), `CL_` + description (class), `_<DESCRIPTION>_SRV` (Gateway service), `CONFIG` + seq (customizing transaction), `RF` + conference scenario (RF transaction), `TR` + seq (transaction), `PR` + seq (program), `MIG` + seq (migration program), `MC` + seq (message class), `CLT` + seq (view cluster), `SF` + seq (Smart Form), CDS per RW-NAM-009;
+  - descriptions are the technical names of the Next4S glossary (`CONFERENCE_ORDER`, `CONFERENCE_SCENARIO`, `PLANT`, `STORAGE_LOCATION`, `HANDLING_UNIT`, …).
+- **Exceptions:** object types not in Confluence (interfaces, function groups, includes, enhancement spots, exception classes, MPC/DPC classes) follow RW-NAM-001. Legacy CheckSpot packages keep `ZNXTCKS*` for non-CDS objects. Overrides RW-NAM-001 and RW-NAM-005 inside the platform packages.
+- **Origin:** Next4S Confluence, space NX4S (*ABAP Namespace*, *Naming Conventions*, *Configurações*, *Ordem de Conferência*, *Material*, *Lote*, *Unidade Comercial*), 2026-11-25.
 - **Status:** Confirmed.
 
 ---

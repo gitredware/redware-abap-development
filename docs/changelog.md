@@ -48,3 +48,10 @@ No rule changed in substance.
 ## 2026-11-23 — Skill v0.4.1: Next4S CDS names in UPPER_SNAKE_CASE (RW-NAM-009)
 
 - All new CDS names in `ZNEXT4S*` packages (every layer, including access controls) use UPPER_SNAKE_CASE: `ZNX4SC_CONFERENCE_ORDER` / `ZNX4SA_CONFERENCE_ORDER` (was `ZNX4SC_ConferenceOrder` / `ZNX4SA_ConferenceOrder`). Element names inside the views keep UpperCamelCase. Team decision.
+
+## 2026-11-25 — Skill v0.5.0: Next4S platform namespace (RW-NAM-010)
+
+- New rule RW-NAM-010, from the Next4S Confluence (space NX4S): every new platform object uses the `ZNX4S` namespace (`ZNX4SDE_`, `ZNX4SDO_`, `ZNX4SS0001`, `_TAB`, `ZNX4ST0001`, `ZNX4S_<DESC>`, `ZNX4SSH`, `ZNX4SOB`, `ZNX4SCL_`, `ZNX4S_<DESC>_SRV`, `ZNX4SCONFIG`, `ZNX4SRF`, `ZNX4STR`, `ZNX4SPR`, `ZNX4SMIG`, `ZNX4SMC`, `ZNX4SCLT`, `ZNX4SSF`), the platform packages (`ZNEXT4S_ERP_ADDON`, `ZNEXT4S_DICTIONARY`, `ZNEXT4S_CODE`, `ZNEXT4S_VIEW`, `ZNEXT4S_API`) and the business glossary.
+- RW-NAM-009: new layer `ZNX4SP_` (only for UI5 apps, data with no business meaning such as app state); `ZNX4SC_` is the final business view for apps and ABAP; `ZNX4SS_` clarified as user/system settings for the apps; DCL mandatory for `C`, optional for `P`; `_CFG` suffix for customizing views. Team clarification (Luiz).
+- RW-NAM-002: platform row points to `ZNX4S*` (no more `ZNEXT4S*` / `ZNXT*` for new objects). RW-NAM-005: `_TAB` mandatory in platform packages.
+- `SKILL.md` §1 step 3 and core rules, `cds.md` updated. Plugin version 0.5.0.
