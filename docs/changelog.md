@@ -61,3 +61,8 @@ No rule changed in substance.
 - `ZNX4SP_` is now **application-specific consumption**: almost a `ZNX4SC_`, but for one report, ALV or app screen (e.g. the batch adjustment report); it may hold business data. `ZNX4SC_` is the shared, reusable view. A `P` that gains a second consumer becomes a `C`. Was: "only for UI5 apps, data with no business meaning (app state)", which was a misunderstanding.
 - App state moves to `ZNX4SS_` (system), next to user and system settings.
 - `SKILL.md` core rules, `naming.md` (layer table, examples, layer choice), `cds.md`, `decisions.md` updated. Team correction (Luiz). Plugin version 0.5.1.
+
+## 2026-11-26 — Skill v0.5.2: `B` optional under `_CFG` views (RW-NAM-009)
+
+- Views over customizing tables (`_CFG`) may read the table directly, with no `ZNX4SB_` underneath (`ZNX4SC_PLANT_CFG` over `ZNX4ST0001`). A `ZNX4SB_..._CFG` is created only when needed: another CDS must read or associate the table (a `C`/`P` is never consumed by another CDS), or a technical filter would repeat. Avoids mirroring every customizing table as `B` + `C`.
+- `naming.md` (layer table, rules), `cds.md`, `SKILL.md` core rules, `decisions.md` updated. Team decision (Luiz). Plugin version 0.5.2.
