@@ -66,7 +66,7 @@ Existing `CHECK` is legacy; rewrite it only when refactoring that method.
 
 ### RW-TXT-001 — User-facing texts in Portuguese (Contextual)
 
-ALV headings, titles, selection texts, messages and data element labels are in Portuguese, stored in translatable texts (text elements, message classes, data elements) — never as literals in code. Customers that require translation are the exception.
+ALV headings, titles, selection texts, messages and data element labels are in Portuguese, stored in translatable texts (text elements, message classes, data elements) — never as literals in code. Customers that require translation are the exception. CDS `@EndUserText.label` has at most 40 characters (longer values are cut).
 
 ```abap
 " wrong

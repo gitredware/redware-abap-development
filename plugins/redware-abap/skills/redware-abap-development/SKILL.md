@@ -46,7 +46,7 @@ Levels used in the references: **Mandatory**, **Recommended**, **Contextual**, *
 - **Modern Open SQL** with `@` and `INTO` last; `FROM … WHERE` on the first line, each `AND` on a new line aligned under the first condition (RW-SQL-001/002).
 - **No hard-coded organisational values** (company code, plant, accounts, document types…): use a Z customizing table or STVARV (RW-CFG-001).
 - **Action classes do not commit**; the caller (DPC_EXT, report, job) owns the LUW. **Never `WAIT UP TO`** to wait for data (RW-LUW-001/002).
-- **Messages from a message class**, with the SE91 text as a `"` comment next to the number (RW-MSG-001). User-facing texts in Portuguese, in translatable texts (RW-TXT-001).
+- **Messages from a message class**, with the SE91 text as a `"` comment next to the number (RW-MSG-001). User-facing texts in Portuguese, in translatable texts; CDS `@EndUserText.label` at most 40 characters (RW-TXT-001).
 - **Comments only for complex business rules**, written in Portuguese (RW-DOC-001).
 - **Guard clauses** with `IF … RETURN`, not `CHECK`; table expressions instead of `READ TABLE` (RW-SYN-002/003).
 - **SEGW**: never keep the generated `ZCL_Z<project>_*` class names (RW-ODT-001).
