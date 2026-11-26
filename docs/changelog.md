@@ -55,3 +55,9 @@ No rule changed in substance.
 - RW-NAM-009: new layer `ZNX4SP_` (only for UI5 apps, data with no business meaning such as app state); `ZNX4SC_` is the final business view for apps and ABAP; `ZNX4SS_` clarified as user/system settings for the apps; DCL mandatory for `C`, optional for `P`; `_CFG` suffix for customizing views. Team clarification (Luiz).
 - RW-NAM-002: platform row points to `ZNX4S*` (no more `ZNEXT4S*` / `ZNXT*` for new objects). RW-NAM-005: `_TAB` mandatory in platform packages.
 - `SKILL.md` §1 step 3 and core rules, `cds.md` updated. Plugin version 0.5.0.
+
+## 2026-11-26 — Skill v0.5.1: `ZNX4SP_` redefined (RW-NAM-009)
+
+- `ZNX4SP_` is now **application-specific consumption**: almost a `ZNX4SC_`, but for one report, ALV or app screen (e.g. the batch adjustment report); it may hold business data. `ZNX4SC_` is the shared, reusable view. A `P` that gains a second consumer becomes a `C`. Was: "only for UI5 apps, data with no business meaning (app state)", which was a misunderstanding.
+- App state moves to `ZNX4SS_` (system), next to user and system settings.
+- `SKILL.md` core rules, `naming.md` (layer table, examples, layer choice), `cds.md`, `decisions.md` updated. Team correction (Luiz). Plugin version 0.5.1.

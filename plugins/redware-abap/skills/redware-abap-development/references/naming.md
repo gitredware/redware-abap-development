@@ -58,16 +58,16 @@ Every **new** CDS object (data definition and access control) created in a packa
 | Layer | Prefix | Purpose | May consume | Consumed by |
 |---|---|---|---|---|
 | Basic | `ZNX4SB_` | The most basic view over one source: no joins, relations only as `association`; `where` only for fixed technical filters (e.g. deleted/inactive records), never business filters. Never accessed directly by ABAP or apps. | one table / SAP standard view | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SP_`, `ZNX4SVH_` |
-| System | `ZNX4SS_` | System data for the apps: user settings, system settings, hostnames, theme and similar. | tables, `ZNX4SB_` | any layer |
+| System | `ZNX4SS_` | System data for the apps: user settings, system settings, app state, hostnames, theme and similar. | tables, `ZNX4SB_` | any layer |
 | Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SP_` |
-| Consumption | `ZNX4SC_` | Final business view, the highest level of the stack (material, batch, conference order, customizing). Consumed by the UI5 apps and by ABAP (`SELECT`s, the object's class, its API). Carries associations and authorization (`@AccessControl.authorizationCheck: #CHECK`). **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/UI5 only |
-| Application consumption | `ZNX4SP_` | Exclusively for the UI5 apps: data the apps need that has no business meaning (e.g. app state, UI-only helpers). Never holds business data — that is `ZNX4SC_`. **Never consumed by another CDS.** | tables, `ZNX4SB_`, `ZNX4SS_` | UI5 apps / their OData only |
+| Consumption | `ZNX4SC_` | Final business view, the highest level of the stack (material, batch, conference order, customizing), **shared and reused** in many places. Consumed by the UI5 apps and by ABAP (`SELECT`s, the object's class, its API). Carries associations and authorization (`@AccessControl.authorizationCheck: #CHECK`). **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | ABAP, OData/UI5 only |
+| Application-specific consumption | `ZNX4SP_` | Almost a `ZNX4SC_`, but built for **one specific application**: a report, an ALV, one app screen (e.g. the batch adjustment report). May hold business data, shaped for that one use. If a second consumer needs it, it becomes a `ZNX4SC_`. **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | its one report / ALV / app only |
 | Value help | `ZNX4SVH_` | Value helps (`@ObjectModel.dataCategory: #VALUE_HELP`, `@Consumption.valueHelpDefinition` targets). | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | annotations of other views, apps |
-| Access control | `ZNX4SA_` | DCL, mandatory for `ZNX4SC_`, optional for `ZNX4SP_` (only when the app data needs an authorization check). Same entity name as the protected view. Other layers do not get a DCL. | — | — |
+| Access control | `ZNX4SA_` | DCL, mandatory for `ZNX4SC_`, optional for `ZNX4SP_` (when its data needs an authorization check). Same entity name as the protected view. Other layers do not get a DCL. | — | — |
 
 Examples:
 
-- `ZNX4SB_STORAGE_LOCATIONS`, `ZNX4SI_CONFERENCE_ITEMS`, `ZNX4SC_CONFERENCE_ORDER`, `ZNX4SVH_PLANTS`, `ZNX4SS_USER_SETTINGS`.
+- `ZNX4SB_STORAGE_LOCATIONS`, `ZNX4SI_CONFERENCE_ITEMS`, `ZNX4SC_CONFERENCE_ORDER`, `ZNX4SVH_PLANTS`, `ZNX4SS_USER_SETTINGS`, `ZNX4SS_APP_STATE`, `ZNX4SP_CONF_BATCH_ADJUSTMENT`.
 - Platform objects documented in Confluence: `ZNX4SC_MATERIAL_PLANT`, `ZNX4SC_BATCH`, `ZNX4SC_CONFERENCE_HDR`, `ZNX4SC_CONF_INCIDENT_HDR`.
 - Views over customizing tables end in `_CFG`: `ZNX4SC_PLANT_CFG`, `ZNX4SC_CONF_SCENARIO_CFG`.
 - Access control of `ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`.
@@ -78,7 +78,7 @@ Rules:
 - This is the Next4S product standard and deliberately differs from SAP VDM (`I_`/`C_`) and from RW-NAM-001: do not copy the legacy names found in these packages (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`). Existing objects keep their names when maintained; do not rename them unless asked.
 - Need a join or a business filter on a basic? Create a `ZNX4SI_` view on top of it instead.
 - Need data from a `ZNX4SC_` / `ZNX4SP_` in another view? Move the logic to a `ZNX4SI_` and let both consume it.
-- Which layer for app-related data? Business data shown in an app → `ZNX4SC_` (also usable by ABAP). User/system settings → `ZNX4SS_`. App-only technical data with no business meaning (app state) → `ZNX4SP_`.
+- Which layer for app-related data? Business data used in more than one place → `ZNX4SC_`. Data shaped for one report, ALV or app screen → `ZNX4SP_`. User/system settings and app state → `ZNX4SS_`.
 - DDLS names are limited to 30 characters, so keep the entity name short (`ZNX4SVH_` already uses 8); abbreviate words if needed, keeping the underscores. Use the abbreviations already in use (`CONF`, `HDR`, `ITM`, `REC`, `STGE_LOC`, `CFG`, see RW-NAM-010).
 - In the platform, CDS objects live in `ZNEXT4S_VIEW` (EWM) or `ZNEXT4S_ERP_ADDON` (S/4HANA) (RW-NAM-010).
 - Only inside `ZNEXT4S*` packages; never in customer projects (RW-NAM-002).

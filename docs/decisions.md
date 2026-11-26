@@ -132,15 +132,15 @@ Objective correctness (security, data integrity, functional behaviour, release c
 - **Level:** Mandatory
 - **Rule:** New CDS objects in packages starting with `ZNEXT4S` are named `ZNX4S<layer>_<ENTITY_NAME>` in UPPER_SNAKE_CASE (`ZNX4SC_CONFERENCE_ORDER`), never UpperCamelCase; element names inside the views keep UpperCamelCase (RW-CDS-002):
   - `B` basic — no joins, associations only; `where` only for fixed technical filters (deleted/inactive records), never business filters; not accessed directly by ABAP/apps;
-  - `S` system — system data for the apps: user settings, system settings, hostnames, theme;
+  - `S` system — system data for the apps: user settings, system settings, app state, hostnames, theme;
   - `I` intermediate — joins, aggregations, preparation for consumption; consumes `B`, `S` and other `I`;
-  - `C` consumption — final business view, highest level of the stack; consumed by UI5 apps and ABAP; carries associations and authorization; never consumed by another CDS;
-  - `P` application consumption — exclusively for the UI5 apps, data with no business meaning (e.g. app state); never business data; never consumed by another CDS;
+  - `C` consumption — final business view, highest level of the stack, shared and reused in many places; consumed by UI5 apps and ABAP; carries associations and authorization; never consumed by another CDS;
+  - `P` application-specific consumption — almost a `C`, but for one specific application (a report, an ALV, one app screen, e.g. the batch adjustment report); may hold business data; a second consumer turns it into a `C`; never consumed by another CDS;
   - `VH` value help;
-  - `A` access control — mandatory for `C`, optional for `P` (only when the app data needs an authorization check), same entity name (`ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`); other layers get no DCL;
+  - `A` access control — mandatory for `C`, optional for `P` (when its data needs an authorization check), same entity name (`ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`); other layers get no DCL;
   - views over customizing tables end in `_CFG` (`ZNX4SC_PLANT_CFG`).
 - **Exceptions:** existing objects (`ZNEXT4SCDS_*`, `ZNXTCKSCDS_*`, `ZRDWMSDDL_*`) keep their names. Overrides RW-NAM-001 and RW-NAM-006 inside these packages.
-- **Origin:** Team decision (Luiz), 2026-11-23, Next4S product standard (handwritten layer sketch). Checked in Simple Lab "Novo" (`S4H/050`): no `ZNX4S*` CDS exists yet; the pattern applies to new objects. `P` layer and `_CFG` suffix from the Next4S Confluence (NX4S *ABAP Namespace*, *Configurações*), 2026-11-25.
+- **Origin:** Team decision (Luiz), 2026-11-23, Next4S product standard (handwritten layer sketch). Checked in Simple Lab "Novo" (`S4H/050`): no `ZNX4S*` CDS exists yet; the pattern applies to new objects. `P` layer and `_CFG` suffix from the Next4S Confluence (NX4S *ABAP Namespace*, *Configurações*), 2026-11-25. `P` redefined as application-specific consumption and app state moved to `S`: team correction (Luiz), 2026-11-26.
 - **Status:** Confirmed.
 
 ### RW-NAM-010 — Next4S platform namespace `ZNX4S`
