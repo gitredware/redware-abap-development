@@ -66,3 +66,8 @@ No rule changed in substance.
 
 - Views over customizing tables (`_CFG`) may read the table directly, with no `ZNX4SB_` underneath (`ZNX4SC_PLANT_CFG` over `ZNX4ST0001`). A `ZNX4SB_..._CFG` is created only when needed: another CDS must read or associate the table (a `C`/`P` is never consumed by another CDS), or a technical filter would repeat. Avoids mirroring every customizing table as `B` + `C`.
 - `naming.md` (layer table, rules), `cds.md`, `SKILL.md` core rules, `decisions.md` updated. Team decision (Luiz). Plugin version 0.5.2.
+
+## 2026-11-26 — Skill v0.5.3: no DCL for `_CFG` views (RW-NAM-009)
+
+- `ZNX4SC_..._CFG` customizing views use `@AccessControl.authorizationCheck: #NOT_REQUIRED` and get no `ZNX4SA_` DCL. The DCL stays mandatory for transactional `C` views.
+- `naming.md` (layer table, rules), `cds.md`, `SKILL.md` core rules, `decisions.md` updated. Team decision (Luiz). Plugin version 0.5.3.

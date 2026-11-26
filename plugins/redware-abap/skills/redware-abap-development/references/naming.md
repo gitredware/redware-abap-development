@@ -60,10 +60,10 @@ Every **new** CDS object (data definition and access control) created in a packa
 | Basic | `ZNX4SB_` | The most basic view over one source: no joins, relations only as `association`; `where` only for fixed technical filters (e.g. deleted/inactive records), never business filters. Never accessed directly by ABAP or apps. | one table / SAP standard view | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SP_`, `ZNX4SVH_` |
 | System | `ZNX4SS_` | System data for the apps: user settings, system settings, app state, hostnames, theme and similar. | tables, `ZNX4SB_` | any layer |
 | Intermediate | `ZNX4SI_` | Preparation for consumption: joins, aggregations, calculations. | `ZNX4SB_`, `ZNX4SS_`, other `ZNX4SI_` | `ZNX4SI_`, `ZNX4SC_`, `ZNX4SP_` |
-| Consumption | `ZNX4SC_` | Final business view, the highest level of the stack (material, batch, conference order, customizing), **shared and reused** in many places. Consumed by the UI5 apps and by ABAP (`SELECT`s, the object's class, its API). Carries associations and authorization (`@AccessControl.authorizationCheck: #CHECK`). **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_`; a customizing table directly for `_CFG` views | ABAP, OData/UI5 only |
+| Consumption | `ZNX4SC_` | Final business view, the highest level of the stack (material, batch, conference order, customizing), **shared and reused** in many places. Consumed by the UI5 apps and by ABAP (`SELECT`s, the object's class, its API). Carries associations and authorization (`@AccessControl.authorizationCheck: #CHECK`; `#NOT_REQUIRED` for `_CFG` views). **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_`; a customizing table directly for `_CFG` views | ABAP, OData/UI5 only |
 | Application-specific consumption | `ZNX4SP_` | Almost a `ZNX4SC_`, but built for **one specific application**: a report, an ALV, one app screen (e.g. the batch adjustment report). May hold business data, shaped for that one use. If a second consumer needs it, it becomes a `ZNX4SC_`. **Never consumed by another CDS.** | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | its one report / ALV / app only |
 | Value help | `ZNX4SVH_` | Value helps (`@ObjectModel.dataCategory: #VALUE_HELP`, `@Consumption.valueHelpDefinition` targets). | `ZNX4SB_`, `ZNX4SI_`, `ZNX4SS_` | annotations of other views, apps |
-| Access control | `ZNX4SA_` | DCL, mandatory for `ZNX4SC_`, optional for `ZNX4SP_` (when its data needs an authorization check). Same entity name as the protected view. Other layers do not get a DCL. | — | — |
+| Access control | `ZNX4SA_` | DCL, mandatory for `ZNX4SC_` (except `_CFG` customizing views), optional for `ZNX4SP_` (when its data needs an authorization check). Same entity name as the protected view. Other layers do not get a DCL. | — | — |
 
 Examples:
 
@@ -71,6 +71,7 @@ Examples:
 - Platform objects documented in Confluence: `ZNX4SC_MATERIAL_PLANT`, `ZNX4SC_BATCH`, `ZNX4SC_CONFERENCE_HDR`, `ZNX4SC_CONF_INCIDENT_HDR`.
 - Views over customizing tables end in `_CFG`: `ZNX4SC_PLANT_CFG`, `ZNX4SC_CONF_SCENARIO_CFG`.
 - `_CFG` views do not need a `ZNX4SB_` underneath: `ZNX4SC_PLANT_CFG` may `select from znx4st0001` directly. Create `ZNX4SB_<NAME>_CFG` only when another CDS must read or associate the table (e.g. `ZNX4SB_CONF_SCENARIO_CFG`, associated from the conference order basic) or when the same technical filter would repeat in several views.
+- `_CFG` views carry no authorization: `@AccessControl.authorizationCheck: #NOT_REQUIRED` and no `ZNX4SA_` DCL. Customizing is not restricted by organizational data; access to maintain it is controlled elsewhere (maintenance views, transactions).
 - Access control of `ZNX4SC_CONFERENCE_ORDER` → `ZNX4SA_CONFERENCE_ORDER`.
 - Wrong: `ZNX4SC_ConferenceOrder`, `ZNX4SA_ConferenceOrder`.
 
