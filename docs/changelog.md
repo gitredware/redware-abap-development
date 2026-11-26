@@ -71,3 +71,8 @@ No rule changed in substance.
 
 - `ZNX4SC_..._CFG` customizing views use `@AccessControl.authorizationCheck: #NOT_REQUIRED` and get no `ZNX4SA_` DCL. The DCL stays mandatory for transactional `C` views.
 - `naming.md` (layer table, rules), `cds.md`, `SKILL.md` core rules, `decisions.md` updated. Team decision (Luiz). Plugin version 0.5.3.
+
+## 2026-11-26 — Skill v0.5.4: CDS label limit (RW-TXT-001)
+
+- `@EndUserText.label` in CDS has at most 40 characters (annotation type `String(40)`); longer values are cut and activation warns. Abbreviate instead.
+- `cds.md` (layout), `abap-style.md`, `SKILL.md` core rules, `decisions.md` updated. Found when activating Next4S views in `S4H/050`; team decision (Luiz). Plugin version 0.5.4.

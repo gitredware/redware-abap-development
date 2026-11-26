@@ -52,7 +52,7 @@ define view entity ZI_CommissionConditionBase
 }
 ```
 
-- `@EndUserText.label` in Portuguese (RW-TXT-001).
+- `@EndUserText.label` in Portuguese, at most 40 characters: the annotation is `String(40)`, longer values are cut and activation warns. Abbreviate when needed (`Config. cenário de conferência - básica`) (RW-TXT-001).
 - Align join conditions on `and`, as in SQL (RW-SQL-002).
 - No commented-out code.
 - Organisational values in `where` follow RW-CFG-001 (customizing) unless they are fixed process definitions.

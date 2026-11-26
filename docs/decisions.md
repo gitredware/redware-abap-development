@@ -511,8 +511,8 @@ Objective correctness (security, data integrity, functional behaviour, release c
 
 ### RW-TXT-001 — User-facing texts in Portuguese
 - **Level:** Contextual
-- **Rule:** Texts shown to users (ALV column headings, titles, selection texts, text elements, message texts, data element labels) are in Portuguese, kept in translatable repository texts (text elements, message classes, data elements), not literals. Customers that require translation are the exception.
-- **Origin:** Interview, 2026-10-15.
+- **Rule:** Texts shown to users (ALV column headings, titles, selection texts, text elements, message texts, data element labels) are in Portuguese, kept in translatable repository texts (text elements, message classes, data elements), not literals. Customers that require translation are the exception. CDS `@EndUserText.label` has at most 40 characters (annotation type `String(40)`; longer values are cut and activation warns): abbreviate instead.
+- **Origin:** Interview, 2026-10-15. 40-character CDS label limit: found when activating Next4S views in Simple Lab `S4H/050` (four labels over the limit), team decision (Luiz), 2026-11-26.
 - **Status:** Confirmed.
 
 ## Open questions
