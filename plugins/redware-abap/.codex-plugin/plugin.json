@@ -1,6 +1,6 @@
 {
   "name": "redware-abap",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Redware ABAP development standards for SAP S/4HANA: naming in customer systems, product prefixes, customer workbooks, SQL layout, action classes, OData/SEGW, CDS and ALV templates.",
   "skills": "./skills/"
 }
