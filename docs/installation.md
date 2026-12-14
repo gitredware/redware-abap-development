@@ -1,27 +1,20 @@
 # Installation
 
-The repository `gitredware/redware-abap-development` is **private**. It is at the same time:
+The repository `gitredware/redware-abap-development` is **public**. It is at the same time:
 
 - a **Claude Code marketplace** (`.claude-plugin/marketplace.json`) named `redware`;
 - a **Codex marketplace** (`.agents/plugins/marketplace.json`) named `redware`;
 - a plain skills repository readable by `npx skills`.
 
-All three install the same plugin, `redware-abap`, which contains the skill `redware-abap-development` (`plugins/redware-abap/skills/`). Nothing else from the repository (docs, tests) is installed.
+All three install the plugin `redware-abap`, which contains the skill `redware-abap-development` (`plugins/redware-abap/skills/`). Customer plugins (e.g. `redware-klabin`) live in the same marketplace## 1. Prerequisites
 
-## 1. Prerequisites (once per developer)
+No GitHub account, token or access request is needed. Command-line installs only need Git (`brew install git` on macOS, [Git for Windows](https://git-scm.com/download/win) on Windows).
 
-Access is controlled by GitHub: the developer must be a member of the `gitredware` organisation with read access to the repository. No shared token or password is used; each tool runs `git` with the developer's own credentials and never prompts.
-
-| | macOS | Windows |
-|---|---|---|
-| Git | `brew install git` (or Xcode tools) | [Git for Windows](https://git-scm.com/download/win) (includes Git Credential Manager) |
-| GitHub CLI | `brew install gh` | `winget install GitHub.cli` |
-| Store credentials | `gh auth login` then `gh auth setup-git` | `gh auth login` then `gh auth setup-git` |
-
-Check: `git ls-remote https://github.com/gitredware/redware-abap-development.git` must list refs without asking for a password.
-
-Machines without a GitHub SSH key should set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` (Claude Code otherwise tries SSH first):
+If Claude Code fails trying SSH on a machine without a GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`:
 - macOS: add `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to `~/.zshrc`
+- Windows (PowerShell): `setx CLAUDE_CODE_PLUGIN_PREFER_HTTPS 1`
+
+REFER_HTTPS=1` to `~/.zshrc`
 - Windows (PowerShell): `setx CLAUDE_CODE_PLUGIN_PREFER_HTTPS 1`
 
 ## 2. Claude Code
@@ -39,7 +32,7 @@ Check: `claude plugin details redware-abap` lists `Skills (1) redware-abap-devel
 
 **Updates.** The plugin has a `version`; developers receive a new release when it is bumped:
 - manual: `claude plugin marketplace update redware`, then `claude plugin update redware-abap@redware` (in a session: `/plugin marketplace update redware`);
-- automatic: `/plugin` → Marketplaces → `redware` → Enable auto-update. Background updates need a stored credential (`gh auth setup-git`).
+- automatic: `/plugin` → Marketplaces → `redware` → Enable auto-update.
 
 ## 3. Codex
 
@@ -56,7 +49,7 @@ Check: `codex plugin list` shows `redware-abap@redware` as installed.
 
 ## 4. Other agents (`npx skills`, optional)
 
-For agents without a plugin system (Cursor, Windsurf, etc.), the open-source [`skills`](https://github.com/vercel-labs/skills) CLI can install the skill. It uses the same git credentials (or `GITHUB_TOKEN`/`GH_TOKEN`) and works with private repositories:
+For agents without a plugin system (Cursor, Windsurf, etc.), the open-source [`skills`](https://github.com/vercel-labs/skills) CLI can install the skill.:
 
 ```bash
 npx skills add gitredware/redware-abap-development -g     # -g = user scope
@@ -94,6 +87,6 @@ Update with `git pull` in the clone.
 
 ## Security notes
 
-- Keep the repository private; never add tokens, passwords, customer data or proprietary code to it.
+- The repository is public: never add tokens, passwords, customer data, customer source code or confidential customer documents to it.
 - Local files `.mcp.json`, `.codex/`, `prompt_inicial.md` and `samples/` are git-ignored on purpose.
 - The plugin contains only Markdown and ABAP templates: no hooks, MCP servers or executables.

@@ -1,6 +1,6 @@
 # Redware ABAP Development
 
-Skill privada com os padrões de desenvolvimento ABAP da Redware para SAP S/4HANA. Com ela instalada, o Claude e o Codex seguem as nossas regras ao criar, revisar e refatorar código ABAP. Entre elas:
+Skill com os padrões de desenvolvimento ABAP da Redware para SAP S/4HANA. Com ela instalada, o Claude e o Codex seguem as nossas regras ao criar, revisar e refatorar código ABAP. Entre elas:
 
 - nomenclatura do ambiente do cliente e prefixos de produto;
 - camadas de CDS da Next4S (`ZNX4SB_`, `ZNX4SI_`, `ZNX4SC_`…) nos pacotes `ZNEXT4S*`;
@@ -9,11 +9,9 @@ Skill privada com os padrões de desenvolvimento ABAP da Redware para SAP S/4HAN
 - classes de ação, mensagens e LUW;
 - CDS, OData/SEGW, ALV e RF.
 
-> Conteúdo interno da Redware. Não publique nem copie para fora da organização.
+O repositório é público e funciona como um **marketplace** de plugins chamado `redware`, com o plugin `redware-abap`. Esse plugin contém a skill `redware-abap-development`.
 
-O repositório é um **marketplace privado** chamado `redware`, com o plugin `redware-abap`. Esse plugin contém a skill `redware-abap-development`.
-
-Plugins de cliente ficam no mesmo marketplace e complementam o `redware-abap`. Instale o do cliente junto com ele:
+Plugins de cliente ficam no mesmo marketplace e complementam o `redware-abap`. Instale o do cliente junto com ele (o processo é o mesmo, só muda o nome do plugin):
 
 | Plugin | Skill | Cliente |
 |---|---|---|
@@ -28,23 +26,12 @@ Plugins de cliente ficam no mesmo marketplace e complementam o `redware-abap`. I
 
 ---
 
-## 0. Pré-requisitos (uma vez por máquina)
+## Pré-requisitos
 
-O repositório é privado, então cada pessoa usa **a própria conta do GitHub**. Não existe senha ou token compartilhado.
+Não é preciso conta, acesso ou token: o repositório é público. Para instalar pelo terminal (Claude Code ou Codex CLI), basta ter o **Git** instalado:
 
-1. Peça acesso de leitura ao repositório `gitredware/redware-abap-development`.
-2. Instale o Git e o GitHub CLI:
-   - **macOS:** `brew install git gh`
-   - **Windows:** [Git for Windows](https://git-scm.com/download/win), depois `winget install GitHub.cli`
-3. Faça login e deixe a credencial salva para o Git:
-   ```bash
-   gh auth login
-   gh auth setup-git
-   ```
-4. Teste o acesso. O comando abaixo precisa listar as branches **sem pedir senha**:
-   ```bash
-   git ls-remote https://github.com/gitredware/redware-abap-development.git
-   ```
+- **macOS:** `brew install git` (ou as Xcode Command Line Tools)
+- **Windows:** [Git for Windows](https://git-scm.com/download/win)
 
 ---
 
@@ -81,6 +68,12 @@ claude plugin marketplace add gitredware/redware-abap-development
 claude plugin install redware-abap@redware
 ```
 
+Para instalar também um plugin de cliente, por exemplo o da Klabin:
+
+```bash
+claude plugin install redware-klabin@redware
+```
+
 Para conferir:
 
 ```bash
@@ -94,7 +87,7 @@ Também dá para fazer de dentro de uma sessão do Claude Code:
 /plugin install redware-abap@redware
 ```
 
-> Se a máquina **não tem chave SSH do GitHub**, defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` antes de instalar.
+> Se a máquina **não tem chave SSH do GitHub** e a instalação falhar tentando usar SSH, defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` e tente de novo.
 > - macOS: inclua `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` no `~/.zshrc`.
 > - Windows: rode `setx CLAUDE_CODE_PLUGIN_PREFER_HTTPS 1` e abra um terminal novo.
 
@@ -134,6 +127,7 @@ Os comandos são os mesmos no macOS e no Windows:
 ```bash
 codex plugin marketplace add gitredware/redware-abap-development
 codex plugin add redware-abap@redware
+codex plugin add redware-klabin@redware   # opcional: plugin de cliente
 ```
 
 Para conferir:
@@ -180,7 +174,7 @@ A versão atual aparece no detalhe do plugin (por exemplo, `0.4.1`). As mudança
 
 | Sintoma | Causa provável e solução |
 |---|---|
-| Erro de autenticação ou "repository not found" ao adicionar o marketplace | Falta acesso ao repo ou a credencial salva. Peça acesso e rode `gh auth login` + `gh auth setup-git` (seção 0) |
+| "repository not found" ao adicionar o marketplace | Confira o endereço: `gitredware/redware-abap-development` |
 | Claude Code trava ou falha tentando usar SSH | Defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` (seção 2) |
 | Codex Desktop não mostra o plugin depois de adicionar o marketplace | Confira se **Sparse paths** ficou vazio e se **Git ref** é `main`. Depois veja a aba **Personal** |
 | Plugin `redware-abap@redware` não encontrado | O nome do marketplace é `redware`, não o nome do repositório |
@@ -211,3 +205,9 @@ Outras opções de instalação (clone com link simbólico, `npx skills` para ou
 6. Rode `claude plugin validate . --strict` e faça o push na `main`.
 
 Nunca altere uma regra aprovada sem registrar o que mudou, por quê, a evidência e o impacto.
+
+---
+
+## Contribuições
+
+Este repositório documenta os padrões internos da Redware e evolui por decisão da equipe. Issues com dúvidas ou sugestões são bem-vindas; mudanças de regra seguem o processo descrito em *Para quem mantém a skill*.
