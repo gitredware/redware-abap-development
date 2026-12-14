@@ -13,7 +13,7 @@ Answer the user in their language; code identifiers follow the rules below.
 Do these steps once per task, in order. Ask the user only for what you cannot find out yourself.
 
 1. **Customer workbook.** Ask whether the customer has its own development workbook, unless already known.
-   - Known customers with a workbook: **Cimed**, **O Boticário**, **John Deere**.
+   - Known customers with a workbook: **Cimed**, **O Boticário**, **John Deere**, **Klabin** (skill `klabin-abap-development`, plugin `redware-klabin`).
    - Listed customers: do not write code until you have the customer skill or the workbook PDF (for **Cimed** this is explicit).
    - Other customers: ask once per conversation/customer; if the user says there is none or does not know, continue with this skill and state that assumption.
    - Generic questions with no customer context (a syntax doubt, a snippet) do not need the workbook question.

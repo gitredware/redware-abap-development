@@ -1,0 +1,6 @@
+{
+  "name": "redware-klabin",
+  "version": "0.1.0",
+  "description": "Klabin S.A. ABAP development standards (Workbook ABAP/WF Klabin v5.0): object naming, header and change markers, workbook prefixes, performance rules, EWM/ATLAS environment and templates. Use together with redware-abap.",
+  "skills": "./skills/"
+}

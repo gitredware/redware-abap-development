@@ -76,3 +76,12 @@ No rule changed in substance.
 
 - `@EndUserText.label` in CDS has at most 40 characters (annotation type `String(40)`); longer values are cut and activation warns. Abbreviate instead.
 - `cds.md` (layout), `abap-style.md`, `SKILL.md` core rules, `decisions.md` updated. Found when activating Next4S views in `S4H/050`; team decision. Plugin version 0.5.4.
+
+## 2026-12-14 — Plugin redware-klabin v0.1.0 + redware-abap v0.5.5
+
+- New plugin `redware-klabin` with skill `klabin-abap-development`: Klabin S.A. workbook (Workbook ABAP/WF Klabin v5.0, Apr/2024) as an overlay on `redware-abap`.
+  - `SKILL.md`: core rules, outdated workbook rules and their modern replacement, task → reference table.
+  - `references/naming.md`, `references/code-standards.md`, `references/environment.md`.
+  - Templates: report (local class + SALV), RF module pool (TOP/O01/I01/F01), global class.
+  - Class prefixes (workbook silent) decided from a S4D sample of 13 objects by internal Klabin developers and 5 consultancies: parameters `i_/e_/c_/r_`, attributes and locals with the workbook prefixes.
+- `redware-abap` v0.5.5: Klabin added to the known customers with a workbook (RW-GEN-003).

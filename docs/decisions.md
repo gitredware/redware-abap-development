@@ -497,7 +497,7 @@ Objective correctness (security, data integrity, functional behaviour, release c
 - **Rule:**
   - At the start of a development task for a customer, ask whether the customer has its own development workbook (padrões de desenvolvimento), unless already known.
   - If it does, the workbook prevails. Ask for the customer-specific skill or for the workbook (PDF) and use it as the primary reference. This skill applies only to topics the workbook does not cover.
-  - Known customers with a workbook: **Cimed**, **O Boticário**, **John Deere**. For Cimed, ask for the Cimed skill or the Cimed workbook PDF before writing code.
+  - Known customers with a workbook: **Cimed**, **O Boticário**, **John Deere**, **Klabin** (skill `klabin-abap-development`). For Cimed, ask for the Cimed skill or the Cimed workbook PDF before writing code.
 - **Origin:** Interview, 2026-10-15.
 - **Status:** Confirmed.
 

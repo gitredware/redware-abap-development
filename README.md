@@ -4,7 +4,7 @@ Skill privada com os padrões de desenvolvimento ABAP da Redware para SAP S/4HAN
 
 - nomenclatura do ambiente do cliente e prefixos de produto;
 - camadas de CDS da Next4S (`ZNX4SB_`, `ZNX4SI_`, `ZNX4SC_`…) nos pacotes `ZNEXT4S*`;
-- workbook do cliente (Cimed, O Boticário, John Deere);
+- workbook do cliente (Cimed, O Boticário, John Deere, Klabin);
 - formato do SELECT;
 - classes de ação, mensagens e LUW;
 - CDS, OData/SEGW, ALV e RF.
@@ -12,6 +12,12 @@ Skill privada com os padrões de desenvolvimento ABAP da Redware para SAP S/4HAN
 > Conteúdo interno da Redware. Não publique nem copie para fora da organização.
 
 O repositório é um **marketplace privado** chamado `redware`, com o plugin `redware-abap`. Esse plugin contém a skill `redware-abap-development`.
+
+Plugins de cliente ficam no mesmo marketplace e complementam o `redware-abap`. Instale o do cliente junto com ele:
+
+| Plugin | Skill | Cliente |
+|---|---|---|
+| `redware-klabin` | `klabin-abap-development` | Klabin S.A. (Workbook ABAP/WF v5.0) |
 
 | Onde você usa | Seção |
 |---|---|

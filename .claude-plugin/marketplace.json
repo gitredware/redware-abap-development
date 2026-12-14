@@ -9,6 +9,11 @@
       "name": "redware-abap",
       "source": "./plugins/redware-abap",
       "description": "Redware ABAP development standards for SAP S/4HANA"
+    },
+    {
+      "name": "redware-klabin",
+      "source": "./plugins/redware-klabin",
+      "description": "Klabin S.A. ABAP workbook standards (customer overlay on redware-abap)"
     }
   ]
 }
