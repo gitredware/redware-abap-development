@@ -211,3 +211,9 @@ Nunca altere uma regra aprovada sem registrar o que mudou, por quê, a evidênci
 ## Contribuições
 
 Este repositório documenta os padrões internos da Redware e evolui por decisão da equipe. Issues com dúvidas ou sugestões são bem-vindas; mudanças de regra seguem o processo descrito em *Para quem mantém a skill*.
+
+---
+
+## Licença
+
+Uso livre, inclusive no trabalho e em projetos pagos para clientes. Não é permitido vender ou redistribuir o material como produto ou serviço pago sem autorização da Redware. Texto completo em [LICENSE](LICENSE).
